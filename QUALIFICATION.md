@@ -1,4 +1,4 @@
-# Powder Pursuit v0.2 · Predeployment qualification
+# Powder Pursuit v0.2 · Qualification record
 
 December 17, 2026, Eastern time. The supplied public snapshot is byte-for-byte unchanged. Revision 2 was generated at `2026-12-17T18:06:00-05:00`. Its Git blob is `913fcf3d3b42cbe34e79b97cecd2badeb15eca00`. The artifact is limited to the six files under `docs/`.
 
@@ -18,6 +18,8 @@ December 17, 2026, Eastern time. The supplied public snapshot is byte-for-byte u
 
 ## Release checks and limits
 
-Verify the actual GitHub Actions run and commit, Pages source, HTTP responses for the root, overview and JSON, matching timestamp and revision, and visible basemap on the public origin. Local qualification alone does not verify deployment.
+[Initial deployment](https://github.com/spaldo72/powder-pursuit/actions/runs/50227637132) passed validation and deployment for commit `b4f6dce15cd97cfccd4191e7ad8a82ef51a0cdb4`. GitHub Pages confirmed GitHub Actions as source. Both public pages, the JSON, the stylesheet and both JS modules returned HTTP 200 and matched the qualified files byte-for-byte. The public browser showed all 24 tiles in view, six town pins, attribution, 34 dates and the expected revision and timestamp. The preview slider, return to now, January 13 details and overview round trip worked. No timed segments were added.
+
+The first run reported two Node 20 deprecation annotations for the Pages actions. The workflow now targets configure-pages v6, upload-pages-artifact v5 and deploy-pages v5. These changes leave the published content unchanged. Refer to the [workflow history](https://github.com/spaldo72/powder-pursuit/actions/workflows/pages.yml) for subsequent runs.
 
 The starter overview is derived from the original trip brief. Live Planning owns revisions. EVCI must supply accepted time windows with explicit offsets and mapped paths before planned position can be shown. Keep unknown periods blank. Review each publication for monotonic revision, fixed commitments, accuracy, provenance and privacy. Automated structural validation cannot establish those facts.
