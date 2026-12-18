@@ -194,7 +194,29 @@ export function validatePublic(snapshot) {
     if (/synthetic|fixture/i.test(x.geometrySource))
       throw Error('Synthetic geometry cannot be published');
   }
-  exact(p.overview, ['title', 'subtitle', 'sections', 'note']);
+  exact(p.overview, ['title', 'subtitle', 'sections', 'note', 'charts', 'comparisons', 'images']);
+  const requireText = (o, fields) => { if (!fields.every(k => nonempty(o[k]))) throw Error('Invalid overview content'); };
+  const arrays = ['charts','comparisons','images'];
+  for (const k of arrays) if (p.overview[k] !== undefined && !Array.isArray(p.overview[k])) throw Error('Invalid overview collection');
+  const chartIds = new Set();
+  for (const c of p.overview.charts ?? []) {
+    exact(c, ['id','title','unit','source','note','points']);
+    requireText(c, ['id','title','unit','source','note']);
+    if (chartIds.has(c.id) || !Array.isArray(c.points)) throw Error('Invalid chart');
+    chartIds.add(c.id);
+    for (const q of c.points) {
+      exact(q,['label','value']); requireText(q,['label']);
+      if (!Number.isFinite(q.value) || q.value < 0) throw Error('Invalid chart value');
+    }
+  }
+  for (const c of p.overview.comparisons ?? []) {
+    exact(c,['option','status','summary']); requireText(c,['option','status','summary']);
+    if (!['selected','not selected','provisional'].includes(c.status)) throw Error('Invalid comparison status');
+  }
+  for (const i of p.overview.images ?? []) {
+    exact(i,['title','file','credit','license','caption']); requireText(i,['title','file','credit','license','caption']);
+    if (!/^[a-zA-Z0-9 _.,()'-]+\.(jpg|jpeg|png)$/i.test(i.file) || !/^(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)$/.test(i.license)) throw Error('Invalid image metadata');
+  }
   for (const x of p.overview.sections) exact(x, ['title', 'body']);
 
   return p;

@@ -20,6 +20,19 @@
       <noscript>Enable JavaScript to read the overview.</noscript>
       <article class="panel story" id="story" aria-live="polite"></article>
     </main>
+    <style>
+      .gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem;margin:1rem 0}
+      .gallery figure {margin:0;border:1px solid #dbe7ee;border-radius:12px;overflow:hidden;background:#f2f7fa}
+      .gallery img {display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#dce9ef}
+      .gallery figcaption {padding:.75rem;font-size:.84rem}
+      .chart-panel {border-top:1px solid #dbe7ee;margin-top:2rem;padding-top:1rem}
+      .bars {display:grid;gap:.5rem;list-style:none;padding:0}
+      .bars li {display:grid;grid-template-columns:minmax(95px,1fr) minmax(60px,2fr) 3.5rem;align-items:center;gap:.5rem;font-size:.9rem}
+      .bartrack {background:#e3edf3;border-radius:4px;height:1rem;overflow:hidden}
+      .barfill {height:100%;background:#14799d;border-radius:4px}
+      .route-card {background:#f1f6f8;padding:1rem;border-radius:8px;margin:.5rem 0}
+      .route-card.selected {border-left:4px solid #127e73}
+    </style>
     <script type="module">
       import { loadPublicPlan } from './assets/model.mjs';
       const add = (parent, tag, text) => {
@@ -36,6 +49,51 @@
         for (const s of p.overview.sections) {
           add(a, 'h2', s.title);
           add(a, 'p', s.body);
+        }
+        const gallery = document.createElement('div'); gallery.className = 'gallery';
+        if (p.overview.images?.length) {
+          add(a,'h2','Mountains along the route');
+          add(a,'p','Historical photographs, not current snow conditions. Image credits and licenses below.');
+          for (const i of p.overview.images) {
+            const fig=document.createElement('figure');
+            const img=document.createElement('img'); img.alt=i.title+' — '+i.caption; img.loading='lazy';
+            const file=encodeURIComponent(i.file.replaceAll(' ','_'));
+            const source='https://commons.wikimedia.org/wiki/File:'+file;
+            img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+file+'?width=960';
+            img.addEventListener('error',()=>{img.hidden=true;});
+            const caption=document.createElement('figcaption');
+            add(caption,'strong',i.title); add(caption,'div',i.caption);
+            add(caption,'div','Photo: '+i.credit+' · resized for display, otherwise unchanged');
+            const link=document.createElement('a');link.href=source;link.textContent='Source photo';
+            const license=document.createElement('a');license.href='https://creativecommons.org/licenses/'+i.license+'/';license.textContent='CC '+i.license.toUpperCase();
+            caption.append(link,document.createTextNode(' · '),license);
+            fig.append(img,caption);gallery.append(fig);
+          }
+          a.append(gallery);
+        }
+        for (const c of p.overview.charts ?? []) {
+          const section=document.createElement('section');section.className='chart-panel';
+          add(section,'h2',c.title);add(section,'p',c.note);
+          if(c.points.length) {
+            const ul=document.createElement('ul');ul.className='bars';
+            const max=Math.max(1,...c.points.map(q=>q.value));
+            for(const q of c.points) {
+              const li=document.createElement('li');add(li,'span',q.label);
+              const track=document.createElement('div');track.className='bartrack';track.setAttribute('aria-hidden','true');
+              const bar=document.createElement('div');bar.className='barfill';bar.style.width=(100*q.value/max)+'%';track.append(bar);li.append(track);
+              add(li,'strong',String(q.value));ul.append(li);
+            }
+            section.append(ul);add(section,'p','Units: '+c.unit);
+          }
+          add(section,'p','Source: '+c.source);a.append(section);
+        }
+        if(p.overview.comparisons?.length) {
+          add(a,'h2','Route comparison');
+          add(a,'p','Qualitative summary of original Live Planning assessment; not a new scoring exercise.');
+          for(const c of p.overview.comparisons) {
+            const card=document.createElement('div');card.className='route-card'+(c.status==='selected'?' selected':'');
+            add(card,'strong',c.option+' · '+c.status);add(card,'div',c.summary);a.append(card);
+          }
         }
         add(a, 'p', p.overview.note);
       } catch (e) {

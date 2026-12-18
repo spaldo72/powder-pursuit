@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "tripId": "winter-2026-27",
-  "revision": 3,
-  "updatedAt": "2026-12-18T00:00:20-05:00",
-  "source": "Winter 2026–27 Trip Brief Rev 1.4; Live Planning owner acceptance of Option A, Utah first; consolidates prior owner decisions (Atlanta departure and Kamloops transfer). Prior repository snapshot revision 2. EVCI timed routes pending.",
+  "revision": 4,
+  "updatedAt": "2026-12-18T00:38:44-05:00",
+  "source": "Trip Brief Rev 1.4; accepted Option A; EVCI public regional handoff Dec 18; owner-approved horizon and overview update. Prior revision 3.",
   "startDate": "2026-12-18",
   "endDate": "2027-01-20",
   "publishClass": "approved-public",
@@ -228,7 +228,7 @@
         },
         {
           "type": "travel",
-          "title": "Depart Aurora • 10:00 a.m. MST; Salt Lake City area selected",
+          "title": "Aurora to Sandy area • depart 10 a.m. MST; estimated arrival 10–11:30 p.m. MST (weather dependent). Proposed I-70/US-6/I-15 corridor; 530–550 mi estimate, 9–10 h moving, 12–13.5 h elapsed; not verified route geometry.",
           "placeId": "sandy",
           "status": "selected"
         }
@@ -240,7 +240,7 @@
       "activities": [
         {
           "type": "ski",
-          "title": "Alta skiing",
+          "title": "Alta skiing • SR-210 canyon access: estimated 30–45 min one way; timing not set; traffic/control delays possible.",
           "placeId": "alta"
         }
       ]
@@ -251,7 +251,7 @@
       "activities": [
         {
           "type": "lesson",
-          "title": "Planned full-day powder lesson • not booked",
+          "title": "Planned full-day powder lesson • not booked • SR-210 canyon access: estimated 30–45 min one way; timing not set; traffic/control delays possible.",
           "placeId": "alta",
           "status": "provisional"
         }
@@ -274,7 +274,7 @@
       "activities": [
         {
           "type": "ski",
-          "title": "Snowbird or Alta skiing",
+          "title": "Snowbird or Alta skiing • SR-210 canyon access: estimated 30–45 min one way; timing not set; traffic/control delays possible.",
           "placeId": "snowbird",
           "status": "provisional"
         }
@@ -285,8 +285,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "travel",
-          "title": "Transfer to Jackson area",
+          "type": "other",
+          "title": "Jackson area • provisional regional sequence; daily activities TBD",
           "placeId": "jackson"
         }
       ]
@@ -296,8 +296,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery",
+          "type": "other",
+          "title": "Jackson area • provisional regional sequence; daily activities TBD",
           "placeId": "jackson"
         }
       ]
@@ -307,9 +307,9 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "ski",
-          "title": "Jackson Hole skiing",
-          "placeId": "jackson-hole"
+          "type": "other",
+          "title": "Jackson area • provisional regional sequence; daily activities TBD",
+          "placeId": "jackson"
         }
       ]
     },
@@ -318,9 +318,9 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "ski",
-          "title": "Jackson Hole skiing or optional lesson; Grand Targhee alternative",
-          "placeId": "jackson-hole"
+          "type": "other",
+          "title": "Jackson area • provisional regional sequence; daily activities TBD",
+          "placeId": "jackson"
         }
       ]
     },
@@ -329,8 +329,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "travel",
-          "title": "Transfer to Big Sky",
+          "type": "other",
+          "title": "Big Sky region • provisional regional sequence; daily activities TBD",
           "placeId": "big-sky"
         }
       ]
@@ -340,8 +340,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "ski",
-          "title": "Big Sky skiing",
+          "type": "other",
+          "title": "Big Sky region • provisional regional sequence; daily activities TBD",
           "placeId": "big-sky"
         }
       ]
@@ -351,8 +351,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery",
+          "type": "other",
+          "title": "Big Sky region • provisional regional sequence; daily activities TBD",
           "placeId": "big-sky"
         }
       ]
@@ -362,8 +362,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "ski",
-          "title": "Big Sky skiing",
+          "type": "other",
+          "title": "Big Sky region • provisional regional sequence; daily activities TBD",
           "placeId": "big-sky"
         }
       ]
@@ -373,8 +373,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "travel",
-          "title": "Transfer toward Cranbrook",
+          "type": "other",
+          "title": "Cranbrook / Revelstoke corridor • provisional regional sequence; daily activities TBD",
           "placeId": "cranbrook"
         }
       ]
@@ -384,8 +384,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "travel",
-          "title": "Transfer to Revelstoke",
+          "type": "other",
+          "title": "Revelstoke region • provisional regional sequence; daily activities TBD",
           "placeId": "revelstoke"
         }
       ]
@@ -395,10 +395,9 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "lesson",
-          "title": "Planned full-day powder lesson • not booked",
-          "placeId": "revelstoke",
-          "status": "provisional"
+          "type": "other",
+          "title": "Revelstoke region • provisional regional sequence; daily activities TBD",
+          "placeId": "revelstoke"
         }
       ]
     },
@@ -407,8 +406,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "ski",
-          "title": "Revelstoke skiing",
+          "type": "other",
+          "title": "Revelstoke region • provisional regional sequence; daily activities TBD",
           "placeId": "revelstoke"
         }
       ]
@@ -418,8 +417,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery / flexibility",
+          "type": "other",
+          "title": "Revelstoke region • provisional regional sequence; daily activities TBD",
           "placeId": "revelstoke"
         }
       ]
@@ -429,8 +428,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "travel",
-          "title": "Transfer to Sun Peaks",
+          "type": "other",
+          "title": "Sun Peaks region • provisional regional sequence; daily activities TBD",
           "placeId": "sun-peaks"
         }
       ]
@@ -440,8 +439,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "ski",
-          "title": "Sun Peaks skiing",
+          "type": "other",
+          "title": "Sun Peaks region • provisional regional sequence; daily activities TBD",
           "placeId": "sun-peaks"
         }
       ]
@@ -451,8 +450,8 @@
       "status": "provisional",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery or optional skiing",
+          "type": "other",
+          "title": "Sun Peaks region • provisional regional sequence; daily activities TBD",
           "placeId": "sun-peaks"
         }
       ]
@@ -463,7 +462,8 @@
       "activities": [
         {
           "type": "other",
-          "title": "Recovery or early Blue River transfer if weather warrants"
+          "title": "Sun Peaks region • provisional; early Blue River transfer if weather warrants",
+          "placeId": "sun-peaks"
         }
       ]
     },
@@ -554,18 +554,180 @@
     "subtitle": "A winter expedition in search of powder",
     "sections": [
       {
-        "title": "The approach",
-        "body": "The expedition begins in Atlanta at 10 a.m. Eastern on December 18, with a three-day drive west to Aurora and a winter tire installation on December 21."
+        "title": "The road west",
+        "body": "Atlanta departure is planned for 10 a.m. EST on December 18. Three locked travel days lead to Aurora, with winter tire installation on December 21. The Utah transfer departs at 10 a.m. MST; EVCI estimates arrival in the Sandy area at 10–11:30 p.m. MST, weather permitting. The indicative highway corridor is I-70, US-6 and I-15; winter weather may require a change. No verified road geometry is available."
       },
       {
-        "title": "Follow the snow",
-        "body": "The first skiing base is Utah’s Wasatch, with Alta and Snowbird the selected starting area. From there the preferred route leads north through Jackson Hole and Big Sky, then into British Columbia for Revelstoke and Sun Peaks. Ten resort ski dates are planned, with powder instruction and recovery along the way. Later stops remain flexible as snow, terrain and road conditions evolve."
+        "title": "First tracks in the Wasatch",
+        "body": "Utah is the selected first base. Alta on December 22, a protected but unbooked powder lesson on December 23, recovery on December 24 and Alta or Snowbird on December 25 form the opening plan. Canyon access via SR-210 is estimated at 30–45 minutes one way before traffic or avalanche-control delays."
       },
       {
-        "title": "The Blue River finale",
-        "body": "The plan is to reach Blue River on January 12 for three protected heli-ski days January 13–15. After the final day on snow, the return begins with an evening drive to Kamloops; Atlanta is the January 20 target."
+        "title": "North through the Rockies",
+        "body": "The provisional continuation leads through the Jackson area, Big Sky, Cranbrook and Revelstoke, then Sun Peaks. The detailed planning window extends seven days ahead, through December 25; later regions are not firm daily ski assignments. The provisional December 26 Jackson transfer has a default 9 a.m. local departure assumption; arrival is unresolved."
+      },
+      {
+        "title": "Blue River finale",
+        "body": "Blue River arrival is targeted for January 12 at 3 p.m. property local time, with three protected heli-ski days January 13–15. The return begins after the final day on snow with a selected Kamloops overnight, then Atlanta is the January 20 target."
       }
     ],
-    "note": "The owner selected Utah first; later resort stops and lesson dates remain conditional. Exact travel intervals await verified routing and timing. Planned position is not GPS; there is no actual location tracking."
+    "note": "Forecasts are dated planning evidence, not promises. Later regional stops and lessons remain conditional. The plan never tracks GPS. No moving marker until sourced geometry and complete time intervals are available.",
+    "charts": [
+      {
+        "id": "utah-forecast",
+        "title": "Utah opening-window forecast snow",
+        "unit": "unit unconfirmed",
+        "source": "Live Planning: UT Snow blended forecast, issued Dec 17, 2026; owner-supplied series",
+        "note": "Forecast valid Dec 18–23, 2026; original units and elevation not recovered. Values shown as supplied; do not interpret as inches or centimeters.",
+        "points": [
+          {
+            "label": "Dec 18",
+            "value": 0
+          },
+          {
+            "label": "Dec 19",
+            "value": 0
+          },
+          {
+            "label": "Dec 20",
+            "value": 0
+          },
+          {
+            "label": "Dec 21",
+            "value": 6.4
+          },
+          {
+            "label": "Dec 22",
+            "value": 3.9
+          },
+          {
+            "label": "Dec 23",
+            "value": 1.3
+          }
+        ]
+      },
+      {
+        "id": "trip-mix",
+        "title": "Option A trip mix",
+        "unit": "days",
+        "source": "Trip Brief Rev 1.4; owner-supplied chart",
+        "note": "25-day planning period Dec 22–Jan 15 inclusive; includes heli days, excludes initial approach and return. 13 on-snow dates (52%); not full-day equivalents.",
+        "points": [
+          {
+            "label": "Resort skiing",
+            "value": 10
+          },
+          {
+            "label": "Heli-skiing",
+            "value": 3
+          },
+          {
+            "label": "Travel / recovery / flexibility",
+            "value": 12
+          }
+        ]
+      },
+      {
+        "id": "snow-days",
+        "title": "Planned on-snow days by stop",
+        "unit": "days",
+        "source": "Trip Brief Rev 1.4; owner-supplied chart",
+        "note": "Conceptual allocations, not commitments beyond the detailed horizon.",
+        "points": [
+          {
+            "label": "Alta / Snowbird",
+            "value": 3
+          },
+          {
+            "label": "Jackson Hole area",
+            "value": 2
+          },
+          {
+            "label": "Big Sky",
+            "value": 2
+          },
+          {
+            "label": "Revelstoke",
+            "value": 2
+          },
+          {
+            "label": "Sun Peaks",
+            "value": 1
+          },
+          {
+            "label": "Mike Wiegele heli",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "observed-snow",
+        "title": "Observed snowfall comparison · Dec 11–15, 2026",
+        "unit": "unit unconfirmed",
+        "source": "Original Live Planning comparison unavailable",
+        "note": "Original observation values, units and source attribution not recovered; chart intentionally withheld.",
+        "points": []
+      }
+    ],
+    "comparisons": [
+      {
+        "option": "A — Utah first",
+        "status": "selected",
+        "summary": "Best balance in original assessment; longer first transfer."
+      },
+      {
+        "option": "B — Northern Rockies first",
+        "status": "not selected",
+        "summary": "Strong northern option; less direct."
+      },
+      {
+        "option": "C — Colorado first",
+        "status": "not selected",
+        "summary": "Easiest start; weaker initial snow case."
+      }
+    ],
+    "images": [
+      {
+        "title": "Alta / Wasatch",
+        "file": "AltaPano.jpg",
+        "credit": "Sbvr6",
+        "license": "by-sa/3.0",
+        "caption": "March 2011 — top of Sugarloaf lift"
+      },
+      {
+        "title": "Jackson Hole",
+        "file": "Aerial Tram.jpg",
+        "credit": "Sirguh",
+        "license": "by-sa/4.0",
+        "caption": "April 2022 — aerial tram"
+      },
+      {
+        "title": "Big Sky",
+        "file": "Lone Peak seen from Big Sky Resort, 2018.jpg",
+        "credit": "Rickmouser45",
+        "license": "by-sa/4.0",
+        "caption": "January 2018 — Lone Peak"
+      },
+      {
+        "title": "Revelstoke",
+        "file": "Mount Cartier from Revelstoke ski slopes.jpg",
+        "credit": "Klim Levene",
+        "license": "by/2.0",
+        "caption": "April 2008 — Mount Cartier from ski slopes"
+      },
+      {
+        "title": "Sun Peaks",
+        "file": "2010 Sun Peaks Winter11.jpg",
+        "credit": "Murray Foubister",
+        "license": "by-sa/2.0",
+        "caption": "January 2010 — winter scenes"
+      },
+      {
+        "title": "Blue River region",
+        "file": "Big Mountains (228874715).jpg",
+        "credit": "Shawn (Airdrie, Canada)",
+        "license": "by-sa/2.0",
+        "caption": "August 2006 — regional mountains; not heli-ski conditions"
+      }
+    ]
   }
 }
