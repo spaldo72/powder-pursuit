@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "tripId": "winter-2026-27",
-  "revision": 2,
-  "updatedAt": "2026-12-17T18:06:00-05:00",
-  "source": "Winter_2026-27_Trip_Brief.md Rev 1.0 (December 17, 2026); public website seed authorized December 17, 2026; not a Live Planning export",
+  "revision": 3,
+  "updatedAt": "2026-12-18T00:00:20-05:00",
+  "source": "Winter 2026–27 Trip Brief Rev 1.4; Live Planning owner acceptance of Option A, Utah first; consolidates prior owner decisions (Atlanta departure and Kamloops transfer). Prior repository snapshot revision 2. EVCI timed routes pending.",
   "startDate": "2026-12-18",
   "endDate": "2027-01-20",
   "publishClass": "approved-public",
@@ -73,6 +73,116 @@
         -119.3
       ],
       "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "kamloops",
+      "name": "Kamloops, BC",
+      "kind": "overnight",
+      "status": "selected",
+      "coordinates": [
+        50.67,
+        -120.34
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "sandy",
+      "name": "Sandy, UT",
+      "kind": "overnight",
+      "status": "selected",
+      "coordinates": [
+        40.56,
+        -111.84
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "alta",
+      "name": "Alta, UT",
+      "kind": "ski",
+      "status": "selected",
+      "coordinates": [
+        40.59,
+        -111.64
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "snowbird",
+      "name": "Snowbird, UT",
+      "kind": "ski",
+      "status": "selected",
+      "coordinates": [
+        40.58,
+        -111.66
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "jackson",
+      "name": "Jackson, WY",
+      "kind": "overnight",
+      "status": "provisional",
+      "coordinates": [
+        43.48,
+        -110.76
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "jackson-hole",
+      "name": "Teton Village, WY",
+      "kind": "ski",
+      "status": "provisional",
+      "coordinates": [
+        43.59,
+        -110.83
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "big-sky",
+      "name": "Big Sky, MT",
+      "kind": "ski",
+      "status": "provisional",
+      "coordinates": [
+        45.26,
+        -111.31
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "cranbrook",
+      "name": "Cranbrook, BC",
+      "kind": "waypoint",
+      "status": "provisional",
+      "coordinates": [
+        49.51,
+        -115.77
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "revelstoke",
+      "name": "Revelstoke, BC",
+      "kind": "ski",
+      "status": "provisional",
+      "coordinates": [
+        50.998,
+        -118.2
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "sun-peaks",
+      "name": "Sun Peaks, BC",
+      "kind": "ski",
+      "status": "provisional",
+      "coordinates": [
+        50.88,
+        -119.88
+      ],
+      "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
     }
   ],
   "days": [
@@ -82,7 +192,7 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Outbound travel • depart Atlanta 9:00 a.m. EST"
+          "title": "Outbound travel • depart Atlanta 10:00 a.m. EST"
         }
       ]
     },
@@ -112,121 +222,248 @@
       "activities": [
         {
           "type": "maintenance",
-          "title": "Tire installation • 8:15 a.m. MST"
+          "title": "Tire installation • 8:15 a.m. MST",
+          "placeId": "aurora",
+          "status": "fixed"
         },
         {
           "type": "travel",
-          "title": "Depart Aurora • 10:00 a.m. MST; next destination TBD"
+          "title": "Depart Aurora • 10:00 a.m. MST; Salt Lake City area selected",
+          "placeId": "sandy",
+          "status": "selected"
         }
       ]
     },
     {
       "date": "2026-12-22",
-      "status": "unresolved",
-      "activities": []
+      "status": "selected",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Alta skiing",
+          "placeId": "alta"
+        }
+      ]
     },
     {
       "date": "2026-12-23",
-      "status": "unresolved",
-      "activities": []
+      "status": "selected",
+      "activities": [
+        {
+          "type": "lesson",
+          "title": "Planned full-day powder lesson • not booked",
+          "placeId": "alta",
+          "status": "provisional"
+        }
+      ]
     },
     {
       "date": "2026-12-24",
-      "status": "unresolved",
-      "activities": []
+      "status": "selected",
+      "activities": [
+        {
+          "type": "rest",
+          "title": "Recovery / flexibility",
+          "placeId": "sandy"
+        }
+      ]
     },
     {
       "date": "2026-12-25",
-      "status": "unresolved",
-      "activities": []
+      "status": "selected",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Snowbird or Alta skiing",
+          "placeId": "snowbird",
+          "status": "provisional"
+        }
+      ]
     },
     {
       "date": "2026-12-26",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Transfer to Jackson area",
+          "placeId": "jackson"
+        }
+      ]
     },
     {
       "date": "2026-12-27",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "rest",
+          "title": "Recovery",
+          "placeId": "jackson"
+        }
+      ]
     },
     {
       "date": "2026-12-28",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Jackson Hole skiing",
+          "placeId": "jackson-hole"
+        }
+      ]
     },
     {
       "date": "2026-12-29",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Jackson Hole skiing or optional lesson; Grand Targhee alternative",
+          "placeId": "jackson-hole"
+        }
+      ]
     },
     {
       "date": "2026-12-30",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Transfer to Big Sky",
+          "placeId": "big-sky"
+        }
+      ]
     },
     {
       "date": "2026-12-31",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Big Sky skiing",
+          "placeId": "big-sky"
+        }
+      ]
     },
     {
       "date": "2027-01-01",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "rest",
+          "title": "Recovery",
+          "placeId": "big-sky"
+        }
+      ]
     },
     {
       "date": "2027-01-02",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Big Sky skiing",
+          "placeId": "big-sky"
+        }
+      ]
     },
     {
       "date": "2027-01-03",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Transfer toward Cranbrook",
+          "placeId": "cranbrook"
+        }
+      ]
     },
     {
       "date": "2027-01-04",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Transfer to Revelstoke",
+          "placeId": "revelstoke"
+        }
+      ]
     },
     {
       "date": "2027-01-05",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "lesson",
+          "title": "Planned full-day powder lesson • not booked",
+          "placeId": "revelstoke",
+          "status": "provisional"
+        }
+      ]
     },
     {
       "date": "2027-01-06",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Revelstoke skiing",
+          "placeId": "revelstoke"
+        }
+      ]
     },
     {
       "date": "2027-01-07",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "rest",
+          "title": "Recovery / flexibility",
+          "placeId": "revelstoke"
+        }
+      ]
     },
     {
       "date": "2027-01-08",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Transfer to Sun Peaks",
+          "placeId": "sun-peaks"
+        }
+      ]
     },
     {
       "date": "2027-01-09",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "ski",
+          "title": "Sun Peaks skiing",
+          "placeId": "sun-peaks"
+        }
+      ]
     },
     {
       "date": "2027-01-10",
-      "status": "unresolved",
-      "activities": []
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "rest",
+          "title": "Recovery or optional skiing",
+          "placeId": "sun-peaks"
+        }
+      ]
     },
     {
       "date": "2027-01-11",
       "status": "provisional",
       "activities": [
         {
-          "type": "travel",
-          "title": "Blue River weather contingency only"
+          "type": "other",
+          "title": "Recovery or early Blue River transfer if weather warrants"
         }
       ]
     },
@@ -267,6 +504,11 @@
         {
           "type": "heli",
           "title": "Heli-skiing • protected full day"
+        },
+        {
+          "type": "travel",
+          "title": "Evening drive from Blue River to Kamloops",
+          "placeId": "kamloops"
         }
       ]
     },
@@ -276,7 +518,7 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Begin return journey • target"
+          "title": "Continue return journey from Kamloops • target"
         }
       ]
     },
@@ -313,17 +555,17 @@
     "sections": [
       {
         "title": "The approach",
-        "body": "The planned expedition begins in Atlanta on December 18, with a three-day approach to Aurora and a winter tire installation on December 21."
+        "body": "The expedition begins in Atlanta at 10 a.m. Eastern on December 18, with a three-day drive west to Aurora and a winter tire installation on December 21."
       },
       {
         "title": "Follow the snow",
-        "body": "The western ski route remains open. Snow quality, accessible terrain, instruction, road conditions and recovery will guide the selection of ski destinations."
+        "body": "The first skiing base is Utah’s Wasatch, with Alta and Snowbird the selected starting area. From there the preferred route leads north through Jackson Hole and Big Sky, then into British Columbia for Revelstoke and Sun Peaks. Ten resort ski dates are planned, with powder instruction and recovery along the way. Later stops remain flexible as snow, terrain and road conditions evolve."
       },
       {
         "title": "The Blue River finale",
-        "body": "The fixed planning target is Blue River on January 12, with three protected heli-ski days January 13–15. Return travel is targeted for January 16–20."
+        "body": "The plan is to reach Blue River on January 12 for three protected heli-ski days January 13–15. After the final day on snow, the return begins with an evening drive to Kamloops; Atlanta is the January 20 target."
       }
     ],
-    "note": "Starter overview from the trip brief. Replace with the Live Planning chat’s approved editorial overview."
+    "note": "The owner selected Utah first; later resort stops and lesson dates remain conditional. Exact travel intervals await verified routing and timing. Planned position is not GPS; there is no actual location tracking."
   }
 }
