@@ -1,3 +1,29 @@
+# MAP-01 · December 18, 2026
+
+Qualified the map software at `f4648dcb60bfd5f037c02551a79b1d67454d4755` on `develop/map-01`. The baseline was `17b755812c216bf8dc9fe62b325b068c26ffa300`, revision 4, updated `2026-12-18T00:38:44-05:00`, data blob `787463d597070e7a89f7529be147d71d6adbad07`. This snapshot has 34 dates, 16 approximate places and zero timed segments. The four linked destinations for December 18–25 were Aurora, Sandy, Alta and Snowbird. Unlinked activities were kept separate.
+
+[Desktop relief](qualification/map-01/desktop.png) · [Full expedition](qualification/map-01/expedition.png) · [Mobile 3D](qualification/map-01/mobile.png)
+
+These are local HTTP captures using revision 4 and actual provider tiles. [OpenFreeMap](https://openfreemap.org/) Liberty with adapted styling, [OpenMapTiles](https://openmaptiles.org/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Mapterhorn terrain](https://mapterhorn.com/attribution/). See [credits and controls](README.md).
+
+## Qualification results
+
+| Check | Result |
+| --- | --- |
+| Node 22.24.0 | Model, map and publication suites passed. Syntax checks passed for the application modules and test scripts. The Pages gate includes the new map tests and module checks. |
+| Providers | Chrome 159.0.8154.107 and Playwright WebKit 27.2 rendered the real Liberty roads and labels, relief, satellite and 3D. Network responses included successful vector and elevation tiles in both engines. There were occasional numeric-expression warnings in the supplied style at close zoom with no visible failure. The earlier Leaflet raster map lacked equivalent interactive terrain. Mapterhorn covers both optional layers with one provider. |
+| Layout and control checks | Both engines passed at 320×640, 390×844, 430×932, 768×1024 and 1440×960 with local substitutes. Checked viewport width, group activation, date switching, full-screen entry and Escape, list details, fit and calendar interaction. Also checked desktop zoom and keyboard pan. Real mobile capture used touch emulation. |
+| Accessibility | Axe-core 4.14.1 returned no violations in the sampled WCAG 2 A/AA and 2.1 A/AA rules at the tested map sizes and mobile overview. Checked keyboard selection, mixed plan states and text rendering. Physical iPhones, iPads, assistive technology and real-world GPU performance were not tested. |
+| Timing | In-memory tests checked unequal path lengths, cross-offset midpoint, stationary period, end exclusivity, gaps and provisional exclusion. Confirmed the map source contained travel paths only, plus the expected marker coordinates and disappearance. No position or inferred road line on revision 4. |
+| Degradation and privacy | Blocked library, style and tile requests independently. The list and calendar remained usable. Tested escaped markup, private snapshot rejection, optional overview chart and image elements, and navigation back to the calendar. No browser test fixture is in the Pages artifact. |
+| Concurrent data | In a disposable clone, created a competing data-only revision from the common base, merged the software, compared exact data blob IDs before and after, and reran all three Node suites successfully. Browser tests loaded a replacement revision across both pages. No rehearsal data was pushed. |
+
+Run the [Node commands](README.md) from the repository root. Optional browser tests require Chrome, Playwright 1.66.1, axe-core 4.14.1 and Playwright WebKit. Install dependencies outside the site, set `NODE_PATH` to the test node_modules folder, and run `node tests/browser.cjs` and `node tests/browser.cjs --webkit`. These tests serve local assets through Playwright request interception. Use an ordinary browser and local HTTP preview for a limited real-provider check. The CI data path needs only Node.
+
+Release through the [Pages workflow history](https://github.com/spaldo72/powder-pursuit/actions/workflows/pages.yml). Compare the current main data blob before integration. Verify validation and deployment for the released SHA and compare the live data, map and overview revision and timestamp.
+
+---
+
 # Powder Pursuit v0.2 · Qualification record
 
 December 17, 2026, Eastern time. The supplied public snapshot is byte-for-byte unchanged. Revision 2 was generated at `2026-12-17T18:06:00-05:00`. Its Git blob is `913fcf3d3b42cbe34e79b97cecd2badeb15eca00`. The artifact is limited to the six files under `docs/`.

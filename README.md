@@ -2,7 +2,22 @@
 
 [Map and calendar](https://spaldo72.github.io/powder-pursuit/) · [Overview](https://spaldo72.github.io/powder-pursuit/overview.html) · [Public snapshot](docs/data/trip.json) · [Deployment history](https://github.com/spaldo72/powder-pursuit/actions/workflows/pages.yml)
 
-The public v0.2 package presents the planned expedition. Revision 2 contains 34 itinerary dates, six approximate town centers and a starter overview from the trip brief, revision 1.0. It has no timed road or stationary segments. The position marker needs a selected or fixed interval with sourced coordinates and times. The site never reads GPS or confirms bookings.
+## MAP-01 expedition map
+
+The map, calendar, overview, charts and image gallery use a single validated public snapshot. During the trip, the map opens on today plus seven days using the viewer’s local calendar. Full expedition includes all places, including those with no linked dates. Tap a numbered group to zoom or choose a destination from the list. A marker represents the named place and its status. Its count includes nearby pins, which may have different statuses. The guide shows linked activities and their own certainty. Unlinked activities stay separate. No place is inferred from narrative text.
+
+- Drag or pinch, use the zoom buttons, or focus the map and use the arrow and +/- keys. Use Ctrl or Command with the scroll wheel in the embedded map. Fit returns to the current date window. Full screen fills the browser viewport. Escape exits it.
+- Satellite shows archive imagery. 3D adds terrain with 1.25× vertical exaggeration. Both are optional and can use more bandwidth and graphics memory. Coverage, age and resolution vary. Use the itinerary for planning only. The map provides no current snow, avalanche, road or navigation information.
+- The UTC preview uses only supplied timed paths. A highlighted estimate appears for fixed or selected intervals. Provisional travel, gaps and missing geometry cannot drive it. No location permission, tracking or booking checks. A preview outside the near-term window can switch to the full expedition.
+- A missing renderer, WebGL or map style leaves the destination guide, timeline and calendar usable. Partial tile failures show a warning. Reload to retry.
+
+### Technology and credits
+
+[MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) 5.24.2 is served locally from the npm distribution with its [BSD-3-Clause license and bundled notices](docs/assets/maplibre/LICENSE.txt). For a renderer upgrade copy the two matching dist assets and license together and repeat qualification. No build step is needed for Pages.
+
+[OpenFreeMap](https://openfreemap.org/) supplies Liberty vector cartography. MAP-01 adjusts colors and road widths, replaces the background relief, omits extruded buildings and adds imagery and itinerary layers. [OpenMapTiles and Liberty license credits](https://github.com/hyperknot/openfreemap/blob/main/LICENSE.md) include BSD-3-Clause code and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) design. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. [Mapterhorn](https://mapterhorn.com/data-access/) supplies Terrarium elevation and imagery under [source-specific licenses](https://mapterhorn.com/attribution/). Retain the visible attribution and links, including in screenshots.
+
+The public endpoints require no subscription, account or API key. [OpenFreeMap](https://openfreemap.org/) offers no free-service SLA. [Mapterhorn usage terms](https://mapterhorn.com/faq/) allow interactive use. Neither source is under our control. Browser requests disclose ordinary network information and the viewed tile area to providers. Use on-demand loading, normal browser caching and local test doubles for repeated checks. No tile archiving, analytics or prefetch jobs.
 
 ## Local preview and validation
 
@@ -10,12 +25,15 @@ Run these commands from the repository root with Node 22 or compatible and Pytho
 
 ```sh
 node tests/model.test.mjs
+node tests/map.test.mjs
 node tests/publication.test.mjs
 node --check docs/assets/app.mjs
+node --check docs/assets/terrain.mjs
+node --check docs/assets/expedition.mjs
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the preview](http://127.0.0.1:8000/). The interactive basemap requires Leaflet and [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/). Keep visible attribution, normal referrer and cache behavior, and on-demand loading. Use local substitutes for repeated browser tests. No analytics, keys, tile archiving or prefetching.
+Open [the preview](http://127.0.0.1:8000/). See [MAP-01 qualification](QUALIFICATION.md) for the separate browser tests and screenshots.
 
 ## Publishing
 
