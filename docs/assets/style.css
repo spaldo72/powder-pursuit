@@ -69,12 +69,7 @@ h2 {
   letter-spacing: -0.03em;
   margin: 0.25rem 0 1rem;
 }
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -89,12 +84,7 @@ a:focus-visible {
   outline: 3px solid #0a79b6;
   outline-offset: 3px;
 }
-#map {
-  height: clamp(310px, min(58vh, 79vw), 620px);
-  background: #e1e9ee;
-  border-radius: 12px;
-  z-index: 0;
-}
+
 .muted {
   color: #526879;
   font-size: 0.9rem;
@@ -105,9 +95,7 @@ a:focus-visible {
   flex-wrap: wrap;
   font-size: 0.85rem;
 }
-.current {
-  color: #076995;
-}
+
 #position {
   font-weight: 700;
 }
@@ -276,13 +264,7 @@ li {
 #map-status:empty {
   display: none;
 }
-#places {
-  margin: 0.85rem 0;
-  font-size: 0.9rem;
-}
-#places li {
-  margin: 0.45rem 0;
-}
+
 #places summary {
   font-weight: 650;
   color: #155c7d;
@@ -290,20 +272,6 @@ li {
 }
 #map-status {
   color: #874618;
-}
-#map .leaflet-control-attribution {
-  background: white;
-  color: #304557;
-}
-#map .leaflet-control-attribution a {
-  color: #005b7a;
-  text-decoration: underline;
-}
-#map .leaflet-interactive:focus-visible {
-  outline: 3px solid #12374d;
-}
-#map .leaflet-popup-content {
-  overflow-wrap: anywhere;
 }
 #details {
   padding: 0.75rem 1rem;
@@ -316,9 +284,7 @@ li {
 #details p {
   margin: 0.35rem 0;
 }
-#fit {
-  flex: none;
-}
+
 @media (max-width: 640px) {
   .wide {
     display: none;
@@ -340,18 +306,13 @@ li {
   .act {
     padding: 2px;
   }
-  .section-head h2 {
-    font-size: 1.38rem;
-  }
+
   header {
     padding: 2rem 0;
   }
   .legend {
     column-gap: 0.9rem;
     row-gap: 0.4rem;
-  }
-  #fit {
-    font-size: 0.85rem;
   }
 }
 @media (max-width: 370px) {

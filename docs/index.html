@@ -5,65 +5,116 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Powder Pursuit · Winter 2026–27</title>
-    <link
-      id="map-style"
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    />
+    <link id="map-style" rel="stylesheet" href="assets/maplibre/maplibre-gl.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/map.css" />
   </head>
-  <body>
-    <header>
+  <body class="expedition">
+    <header class="mast">
       <div class="wrap">
-        <p class="eyebrow">WINTER 2026–27 / NORTH AMERICA</p>
-        <h1>Powder Pursuit<span>.</span></h1>
-        <p class="lead">The road north. The search for powder.</p>
-        <p id="meta" class="muted">Loading itinerary…</p>
-        <a class="link" href="overview.html">Read the expedition overview →</a>
+        <h1>
+          <svg viewBox="0 0 56 36" aria-hidden="true">
+            <path fill="#64e3da" d="M0 33 20 3l8 12 4-6 17 24H39L21 15 9 33Z" />
+            <path fill="white" d="M12 33 35 0l21 33H46L35 14l-4 7-3-1-6 13Z" /></svg
+          >Powder Pursuit
+        </h1>
+        <span class="season">Winter 2026–27</span>
+        <nav aria-label="Expedition">
+          <a href="#atlas" aria-current="page">Map</a><a href="#dates">Calendar</a
+          ><a href="overview.html">Overview ↗</a>
+        </nav>
       </div>
     </header>
     <main class="wrap">
       <noscript>Enable JavaScript to view the map and calendar.</noscript>
-      <section class="panel">
-        <div class="section-head">
+      <section id="atlas" aria-labelledby="map-title">
+        <div class="atlas-head">
           <div>
-            <p class="eyebrow">01 / THE ROUTE</p>
-            <h2>Expedition map</h2>
+            <h2 id="map-title">Expedition map</h2>
+            <p id="range"></p>
           </div>
-          <button id="fit" type="button" disabled>Fit itinerary</button>
+          <div class="switch" role="group" aria-label="Map dates">
+            <button
+              id="week"
+              title="Today and the next seven local dates"
+              disabled
+              aria-pressed="false"
+            >
+              Next 7 days
+            </button>
+            <button id="all" disabled aria-pressed="true">Full expedition</button>
+          </div>
         </div>
-        <div id="map" role="region" aria-label="Map of planned destinations"></div>
-        <p id="map-status" class="muted" role="status"></p>
-        <details id="places">
-          <summary>Places on the map</summary>
-          <ul id="place-list"></ul>
-        </details>
-        <div class="timeline">
-          <label for="preview">Preview trip time (UTC)</label
-          ><input id="preview" type="range" disabled step="60000" /><output
-            id="preview-time"
-            for="preview"
-          ></output
-          ><button id="live" type="button" disabled>Return to now</button>
+        <div class="frame">
+          <div class="viewport">
+            <div id="map" aria-label="Planned destinations" role="region"></div>
+            <div id="tools" hidden>
+              <div class="layers">
+                <button id="satellite" aria-pressed="false" title="Toggle satellite imagery">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
+                  >Satellite
+                </button>
+                <button id="terrain" aria-pressed="false" title="Toggle 3D terrain">3D</button>
+              </div>
+              <div class="actions">
+                <button
+                  id="expand"
+                  aria-label="Full screen"
+                  title="Full screen"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+                </button>
+                <button id="fit" aria-label="Fit destinations" title="Fit destinations">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 1v3m0 16v3M1 12h3m16 0h3" />
+                  </svg>
+                </button>
+                <div>
+                  <button id="plus" aria-label="Zoom in">+</button
+                  ><button id="minus" aria-label="Zoom out">−</button>
+                </div>
+              </div>
+            </div>
+            <div class="credits" hidden>
+              <span id="imagery-note" hidden>Archive imagery · </span>
+              <a href="https://openfreemap.org/">OpenFreeMap</a> ·
+              <a href="https://openmaptiles.org/">OpenMapTiles</a> ·
+              <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> ·
+              <a href="https://mapterhorn.com/attribution/">© Mapterhorn</a>
+            </div>
+          </div>
+          <aside id="places" aria-label="Destination guide">
+            <div id="guide"></div>
+            <div id="place-list"></div>
+          </aside>
         </div>
-        <p id="position" role="status">Loading planned location…</p>
-        <p class="muted">
-          Pins show approximate destinations. Lines and estimated positions need a timed route. This site
-          does not track GPS.
-        </p>
+        <p id="map-status" role="status"></p>
         <div class="legend">
-          <span>● Fixed or selected</span><span>◌ Provisional</span
-          ><span class="current">● Planned location</span>
+          <span><i class="fixed"></i>Fixed</span><span><i class="selected"></i>Selected</span>
+          <span><i class="provisional"></i>Provisional</span
+          ><span id="unknown"><i class="unresolved"></i>Unresolved</span>
+          <span><i class="estimate"></i>Planned location · no GPS</span>
         </div>
       </section>
-      <section class="panel">
+      <section class="panel playback" aria-label="Planned location">
+        <div class="timeline">
+          <label for="preview">Preview trip time (UTC)</label>
+          <input id="preview" type="range" disabled step="60000" />
+          <output id="preview-time" for="preview"></output>
+          <button id="live" type="button" disabled>Return to now</button>
+        </div>
+        <p id="position" role="status">Loading planned location…</p>
+      </section>
+      <section class="panel" id="dates">
         <p class="eyebrow">02 / THE DAYS</p>
         <h2>Expedition calendar</h2>
         <p class="muted">
-          Dates are itinerary-local calendar dates. Select a day to see details. Unresolved days will
-          fill in as the itinerary is selected.
+          Dates are itinerary-local calendar dates. Select a day to see details. Unresolved days
+          will fill in as the itinerary is selected.
         </p>
         <div id="calendar"></div>
         <div id="details" aria-live="polite" aria-atomic="true"></div>
@@ -75,12 +126,11 @@
         <a class="link" href="overview.html">Explore the trip overview →</a>
       </section>
     </main>
-    <footer class="wrap">Planning information only • Not a live location tracker</footer>
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin=""
-    ></script>
+    <footer class="wrap">
+      <p id="meta">Loading itinerary…</p>
+      Planning information only • No GPS tracking
+    </footer>
+    <script defer src="assets/maplibre/maplibre-gl.js"></script>
     <script type="module" src="assets/app.mjs"></script>
   </body>
 </html>
