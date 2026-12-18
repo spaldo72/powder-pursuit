@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "tripId": "winter-2026-27",
+  "revision": 2,
+  "updatedAt": "2026-12-17T18:06:00-05:00",
+  "source": "Winter_2026-27_Trip_Brief.md Rev 1.0 (December 17, 2026); public website seed authorized December 17, 2026; not a Live Planning export",
+  "startDate": "2026-12-18",
+  "endDate": "2027-01-20",
+  "publishClass": "approved-public",
+  "places": [
+    {
+      "id": "atlanta",
+      "name": "Atlanta, GA",
+      "kind": "home",
+      "status": "fixed",
+      "coordinates": [
+        33.75,
+        -84.39
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "nashville",
+      "name": "Nashville, TN",
+      "kind": "waypoint",
+      "status": "fixed",
+      "coordinates": [
+        36.16,
+        -86.78
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "st-louis",
+      "name": "St. Louis, MO",
+      "kind": "waypoint",
+      "status": "fixed",
+      "coordinates": [
+        38.63,
+        -90.2
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "kansas-city",
+      "name": "Kansas City, MO",
+      "kind": "waypoint",
+      "status": "fixed",
+      "coordinates": [
+        39.1,
+        -94.58
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora, CO",
+      "kind": "maintenance",
+      "status": "fixed",
+      "coordinates": [
+        39.73,
+        -104.83
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    },
+    {
+      "id": "blue-river",
+      "name": "Blue River, BC",
+      "kind": "heli",
+      "status": "fixed",
+      "coordinates": [
+        52.11,
+        -119.3
+      ],
+      "coordinateNote": "Approximate town center; not a verified road or property point"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-18",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Outbound travel • depart Atlanta 9:00 a.m. EST"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Outbound travel"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Outbound travel • Aurora arrival planned"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "maintenance",
+          "title": "Tire installation • 8:15 a.m. MST"
+        },
+        {
+          "type": "travel",
+          "title": "Depart Aurora • 10:00 a.m. MST; next destination TBD"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-23",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-24",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-25",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-26",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-27",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-28",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-29",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-30",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2026-12-31",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-01",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-02",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-03",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-04",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-05",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-06",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-07",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-08",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-09",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-10",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-11",
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Blue River weather contingency only"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Blue River arrival target • 3:00 p.m. property local time"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "heli",
+          "title": "Heli-skiing • protected full day"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "heli",
+          "title": "Heli-skiing • protected full day"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "status": "fixed",
+      "activities": [
+        {
+          "type": "heli",
+          "title": "Heli-skiing • protected full day"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Begin return journey • target"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-18",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-19",
+      "status": "unresolved",
+      "activities": []
+    },
+    {
+      "date": "2027-01-20",
+      "status": "provisional",
+      "activities": [
+        {
+          "type": "travel",
+          "title": "Atlanta arrival • target"
+        }
+      ]
+    }
+  ],
+  "segments": [],
+  "overview": {
+    "title": "The road north",
+    "subtitle": "A winter expedition in search of powder",
+    "sections": [
+      {
+        "title": "The approach",
+        "body": "The planned expedition begins in Atlanta on December 18, with a three-day approach to Aurora and a winter tire installation on December 21."
+      },
+      {
+        "title": "Follow the snow",
+        "body": "The western ski route remains open. Snow quality, accessible terrain, instruction, road conditions and recovery will guide the selection of ski destinations."
+      },
+      {
+        "title": "The Blue River finale",
+        "body": "The fixed planning target is Blue River on January 12, with three protected heli-ski days January 13–15. Return travel is targeted for January 16–20."
+      }
+    ],
+    "note": "Starter overview from the trip brief. Replace with the Live Planning chat’s approved editorial overview."
+  }
+}

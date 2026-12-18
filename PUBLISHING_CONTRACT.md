@@ -1,0 +1,32 @@
+# Powder Pursuit website publishing contract — v1.1 — public access authorized December 17, 2026
+
+## Authorities and separation
+
+The Powder Pursuit — Winter 2026–27 Live Planning chat owns skiing decisions, the dated itinerary and the editorial overview. The owner controls commitments and publication audience. The website management chat owns data format, presentation, validation and publishing. EVCI supplies accepted timing and routes for travel, not skiing rankings. The latest owner-approved trip brief and calendar govern their respective scopes; no assumption of synchronized chats or projects. A public snapshot must not contain private work/leave/charging or reservation data. The website is never authority for actual location or bookings.
+
+## Single snapshot
+
+`docs/data/trip.json` is UTF-8 JSON. Update the entire document atomically, not separate calendar/map/overview files. Read the existing snapshot and its Git blob SHA first; preserve unchanged entries and owner commitments. Increment `revision` monotonically and set `updatedAt` to the actual generation time with offset. Describe provenance in `source`, including trip brief revision, planning decision and applicable EVCI timing source. The owner explicitly approved public access on December 17, 2026. Use `approved-public` for sanitized website snapshots within this standing authorization. A newly accepted itinerary may be published under that authorization without a second approval. Private materials remain excluded. No secrets or private addresses in shared site content. A revision history is not a substitute for privacy controls; do not commit sensitive material to a public branch even temporarily.
+
+### Required fields
+
+- `schemaVersion`: integer 1; `tripId`: stable string; `revision`: positive integer; `updatedAt`: ISO 8601 timestamp with explicit offset or Z; `source`: nonempty string; `publishClass`: private-draft or approved-public.
+- `startDate`, `endDate`: local itinerary dates YYYY-MM-DD, inclusive.
+- `places`: array of stable IDs, `name`, `kind` (home, waypoint, maintenance, ski, lesson, heli, overnight, other), `status` (fixed, selected, provisional, unresolved), `coordinates` [latitude, longitude], `coordinateNote` describing provenance/precision. Public home location city-level at most. Never pretend an unverified town pin is a verified resort/property or road point.
+- `days`: exactly one ordered entry per date; `date`, `status`, `activities` array. Activity requires `type` (travel, ski, lesson, heli, maintenance, rest, other), `title`, optional `placeId`, optional `status` for mixed days. A TBD day has empty activities and unresolved status. Keep partial/full-day information in the title until structured duration is added; never infer it from work schedules. No work/leave information by default.
+- `segments`: ordered, non-overlapping timed travel and stationary records. Each contains `id`, `kind` (travel or stay), `status` (fixed, selected, provisional), `label`, `start`, `end` (ISO 8601 seconds with actual UTC offset), `geometrySource`, `path` ordered [latitude, longitude] pairs (at least two for travel, exactly one for stay). Require credible mapped road geometry, not a straight line between towns. Verify local time zone and offsets at both endpoints; distinguish planning assumptions from observations. Split travel around known stops, stationary intervals and overnight periods. If incomplete, omit the segment; do not interpolate through gaps or invent geometry. Provisional segments may be drawn but cannot drive the main planned-location marker. In a selected travel segment the browser uses elapsed time fraction to interpolate by cumulative path distance, not a GPS fix or actual progress. At the start use first point; end is exclusive and next explicit interval governs. No marker during unknown intervals or before/after covered time.
+- `overview`: `title`, `subtitle`, `sections` array of `{ "title": ..., "body": ... }` plain text, `note` about certainty/provenance. Write as a vivid, concise narrative suitable for friends, avoiding unsupported forecast claims. The website escapes all producer text. Site development may later add approved photography and richer structured sections.
+
+Example synthetic segment (illustrates shape only, not real trip data):
+
+```json
+{"id":"demo-drive","kind":"travel","status":"selected","label":"Example drive","start":"2026-12-18T09:00:00-05:00","end":"2026-12-18T10:00:00-06:00","geometrySource":"synthetic fixture; not for publication","path":[[0,0],[0,1],[0,4]]}
+```
+
+## Update process
+
+1. Owner decides or revises a ski segment; Live Planning reads the latest accepted snapshot and trip brief. For transport details use current EVCI plan, without reopening locked days.
+2. Produce one complete replacement snapshot. Include changed dates, provenance, uncertainty, and only data approved for the intended audience. Do not invent missing daily departure/arrival or geography. If no material change, do not write a revision.
+3. Validate against the repository's `validate` function and test suite. Publication agent checks that revision increments, fixed commitments remain unless explicitly changed, source and geometry are credible, and output matches audience. Run the repository tests and publish validation; the GitHub Actions deployment gate is required. If validation or permissions fail, stop; keep last valid revision live and report the blocker.
+4. Use connected GitHub tools (or Codex/Work when necessary) to submit a single data-file change on the approved branch/PR workflow. Use the prior blob SHA or equivalent optimistic concurrency check. Resolve conflicts by rereading, not blind overwrite. Once workflow is established and data publication authority is explicitly granted, routine updates can be committed without another confirmation; owner approval for route decisions or publicity remains separate. Never claim a GitHub write or deployment succeeded without checking its actual result. If a producer lacks repository access, emit the JSON as an attachment/text and hand off to website management, not an invented sync.
+5. Verify the deployed revision and timestamp on both pages. Publish failures should not replace last good site. No background job is needed for location movement: a browser timer recalculates from the viewing time. To update the itinerary itself, a producer still needs to run and publish a new revision.

@@ -1,0 +1,207 @@
+export const statuses = ['fixed', 'selected', 'provisional', 'unresolved'];
+export const kinds = ['home', 'waypoint', 'maintenance', 'ski', 'lesson', 'heli', 'overnight', 'other'];
+export const activities = ['travel', 'ski', 'lesson', 'heli', 'maintenance', 'rest', 'other'];
+const dateRx = /^\d{4}-\d{2}-\d{2}$/;
+export const dateOK = (d) =>
+  typeof d === 'string' &&
+  dateRx.test(d) &&
+  Number.isFinite(Date.parse(d + 'T00:00:00Z')) &&
+  new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
+const timed = (t) =>
+  typeof t === 'string' &&
+  /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.test(
+    t,
+  ) &&
+  dateOK(t.slice(0, 10)) &&
+  Number.isFinite(Date.parse(t));
+const coordinate = (p) =>
+  Array.isArray(p) &&
+  p.length === 2 &&
+  p.every(Number.isFinite) &&
+  Math.abs(p[0]) <= 90 &&
+  Math.abs(p[1]) <= 180;
+const nonempty = (t) => typeof t === 'string' && t.trim().length > 0;
+export function dates(a, b) {
+  const result = [];
+  for (let t = Date.parse(a + 'T00:00:00Z'); t <= Date.parse(b + 'T00:00:00Z'); t += 86400000) {
+    result.push(new Date(t).toISOString().slice(0, 10));
+    if (result.length > 366) throw Error('Trip exceeds one year');
+  }
+  return result;
+}
+export function validate(p) {
+  const check = (x, msg) => {
+    if (!x) throw Error(msg);
+  };
+  check(p && p.schemaVersion === 1, 'Unsupported schema');
+  check(
+    nonempty(p.tripId) &&
+      Number.isSafeInteger(p.revision) &&
+      p.revision > 0 &&
+      timed(p.updatedAt) &&
+      nonempty(p.source),
+    'Invalid metadata',
+  );
+  check(['private-draft', 'approved-public'].includes(p.publishClass), 'Invalid publication class');
+  check(dateOK(p.startDate) && dateOK(p.endDate) && p.startDate <= p.endDate, 'Invalid trip dates');
+  const expected = dates(p.startDate, p.endDate);
+  check(
+    Array.isArray(p.places) && Array.isArray(p.days) && Array.isArray(p.segments),
+    'Missing collections',
+  );
+  const ids = new Set();
+  for (const x of p.places) {
+    check(
+      nonempty(x.id) &&
+        !ids.has(x.id) &&
+        nonempty(x.name) &&
+        kinds.includes(x.kind) &&
+        statuses.includes(x.status) &&
+        coordinate(x.coordinates) &&
+        nonempty(x.coordinateNote),
+      'Invalid place',
+    );
+    ids.add(x.id);
+  }
+  check(p.days.length === expected.length, 'Require one entry per trip date');
+  p.days.forEach((d, i) => {
+    check(
+      d.date === expected[i] && statuses.includes(d.status) && Array.isArray(d.activities),
+      'Invalid day ' + i,
+    );
+    check(d.activities.length || d.status === 'unresolved', 'Missing activity ' + d.date);
+    for (const a of d.activities)
+      check(
+        activities.includes(a.type) &&
+          nonempty(a.title) &&
+          (a.placeId === undefined || ids.has(a.placeId)) &&
+          (a.status === undefined || statuses.includes(a.status)),
+        'Invalid activity ' + d.date,
+      );
+  });
+  let prior = -Infinity;
+  const nextDate = new Date(Date.parse(p.endDate + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);
+  const segmentIds = new Set();
+  for (const s of p.segments) {
+    check(
+      nonempty(s.id) &&
+        !segmentIds.has(s.id) &&
+        nonempty(s.label) &&
+        ['travel', 'stay'].includes(s.kind) &&
+        ['fixed', 'selected', 'provisional'].includes(s.status) &&
+        timed(s.start) &&
+        timed(s.end) &&
+        Date.parse(s.start) < Date.parse(s.end) &&
+        nonempty(s.geometrySource),
+      'Invalid segment',
+    );
+    check(
+      s.start.slice(0, 10) >= p.startDate &&
+        s.start.slice(0, 10) <= p.endDate &&
+        s.end.slice(0, 10) >= p.startDate &&
+        (s.end.slice(0, 10) <= p.endDate ||
+          (s.end.slice(0, 10) === nextDate && /^T00:00:00(?:\.0+)?(?:Z|[+-])/.test(s.end.slice(10)))),
+      'Segment outside trip window',
+    );
+    check(Date.parse(s.start) >= prior, 'Overlapping or unordered segments');
+    prior = Date.parse(s.end);
+    segmentIds.add(s.id);
+    check(
+      Array.isArray(s.path) &&
+        s.path.every(coordinate) &&
+        (s.kind === 'stay' ? s.path.length === 1 : s.path.length >= 2),
+      'Missing segment geometry',
+    );
+    if (s.kind === 'travel')
+      check(
+        s.path.some((q, i) => i > 0 && distance(q, s.path[i - 1]) > 0),
+        'Zero-length travel',
+      );
+  }
+  check(
+    p.overview &&
+      nonempty(p.overview.title) &&
+      nonempty(p.overview.subtitle) &&
+      Array.isArray(p.overview.sections) &&
+      p.overview.sections.every((s) => nonempty(s.title) && nonempty(s.body)) &&
+      nonempty(p.overview.note),
+    'Invalid overview',
+  );
+  return p;
+}
+const rad = (x) => (x * Math.PI) / 180;
+export function distance(a, b) {
+  let v =
+    Math.sin(rad(b[0] - a[0]) / 2) ** 2 +
+    Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, v))));
+}
+export function along(path, f) {
+  if (f <= 0 || path.length === 1) return path[0];
+  if (f >= 1) return path.at(-1);
+  let lens = path.slice(1).map((p, i) => distance(path[i], p));
+  let remaining = f * lens.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < lens.length; i++) {
+    if (lens[i] > 0 && remaining <= lens[i]) {
+      let q = remaining / lens[i];
+      return path[i].map((x, j) => x + (path[i + 1][j] - x) * q);
+    }
+    remaining -= lens[i];
+  }
+  return path.at(-1);
+}
+export function plannedPosition(plan, now) {
+  let t = typeof now === 'number' ? now : Date.parse(now);
+  if (!Number.isFinite(t)) return null;
+  const s = plan.segments.find(
+    (s) => s.status !== 'provisional' && t >= Date.parse(s.start) && t < Date.parse(s.end),
+  );
+  if (!s) return null;
+  return {
+    coordinates: along(s.path, (t - Date.parse(s.start)) / (Date.parse(s.end) - Date.parse(s.start))),
+    segment: s,
+  };
+}
+
+// The public pages and CI share a strict allowlist. Review free text and route provenance separately.
+export function validatePublic(snapshot) {
+  const p = validate(snapshot);
+  if (p.publishClass !== 'approved-public') throw Error('Snapshot is not approved for publication');
+  const exact = (obj, keys) => {
+    if (Object.keys(obj).some((k) => !keys.includes(k))) throw Error('Unexpected public field');
+  };
+  exact(p, [
+    'schemaVersion',
+    'tripId',
+    'revision',
+    'updatedAt',
+    'source',
+    'startDate',
+    'endDate',
+    'publishClass',
+    'places',
+    'days',
+    'segments',
+    'overview',
+  ]);
+  for (const x of p.places) exact(x, ['id', 'name', 'kind', 'status', 'coordinates', 'coordinateNote']);
+  for (const x of p.days) {
+    exact(x, ['date', 'status', 'activities']);
+    for (const a of x.activities) exact(a, ['type', 'title', 'placeId', 'status']);
+  }
+  for (const x of p.segments) {
+    exact(x, ['id', 'kind', 'status', 'label', 'start', 'end', 'geometrySource', 'path']);
+    if (/synthetic|fixture/i.test(x.geometrySource))
+      throw Error('Synthetic geometry cannot be published');
+  }
+  exact(p.overview, ['title', 'subtitle', 'sections', 'note']);
+  for (const x of p.overview.sections) exact(x, ['title', 'body']);
+
+  return p;
+}
+
+export async function loadPublicPlan() {
+  const res = await fetch('data/trip.json', { cache: 'no-cache' });
+  if (!res.ok) throw Error('Itinerary unavailable');
+  return validatePublic(await res.json());
+}

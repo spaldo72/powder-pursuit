@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>The expedition · Powder Pursuit</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="index.html" class="link">← Map and calendar</a>
+        <p class="eyebrow" style="margin-top: 2rem">POWDER PURSUIT / THE STORY</p>
+        <h1 id="title">The expedition</h1>
+        <p id="subtitle" class="lead"></p>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript to read the overview.</noscript>
+      <article class="panel story" id="story" aria-live="polite"></article>
+    </main>
+    <script type="module">
+      import { loadPublicPlan } from './assets/model.mjs';
+      const add = (parent, tag, text) => {
+        const e = document.createElement(tag);
+        e.textContent = text;
+        parent.append(e);
+      };
+      try {
+        const p = await loadPublicPlan();
+        document.getElementById('title').textContent = p.overview.title;
+        document.getElementById('subtitle').textContent = p.overview.subtitle;
+        const a = document.getElementById('story');
+        add(a, 'p', `Revision ${p.revision} · ${p.updatedAt}`);
+        for (const s of p.overview.sections) {
+          add(a, 'h2', s.title);
+          add(a, 'p', s.body);
+        }
+        add(a, 'p', p.overview.note);
+      } catch (e) {
+        document.getElementById('story').textContent = 'Overview unavailable. Please try again later.';
+      }
+    </script>
+  </body>
+</html>
