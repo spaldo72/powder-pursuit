@@ -38,11 +38,16 @@ console.log(
   'PASS: approved public class, strict field allowlist, no explicitly synthetic route geometry. Human/producer review still required for text and coordinate privacy.',
 );
 
-if (p.overview.charts?.length) {
-  const clone=()=>structuredClone(p);
-  let q=clone();q.overview.charts[0].points[0].value=-1;assert.throws(()=>validatePublic(q),/Invalid chart value/);
-  q=clone();q.overview.charts[0].extra=true;assert.throws(()=>validatePublic(q),/Unexpected public field/);
-  q=clone();q.overview.images[0].file='https://example.com/private.jpg';assert.throws(()=>validatePublic(q),/Invalid image metadata/);
-  q=clone();q.overview.images[0].license='unknown';assert.throws(()=>validatePublic(q),/Invalid image metadata/);
-}
-console.log('PASS: overview chart and image validation');
+
+// Independent fixture so a later valid snapshot may omit any optional overview collection.
+const fixture=structuredClone(p);
+fixture.overview.charts=[{id:'fixture',title:'Test',unit:'days',source:'Test',note:'Test',points:[{label:'Test',value:1}]}];
+fixture.overview.images=[{title:'Test',file:'Test.jpg',credit:'Test',license:'by/2.0',caption:'Test'}];
+validatePublic(fixture);
+const clone=()=>structuredClone(fixture);
+let q=clone();q.overview.charts[0].points[0].value=-1;assert.throws(()=>validatePublic(q),/Invalid chart value/);
+q=clone();q.overview.charts[0].extra=true;assert.throws(()=>validatePublic(q),/Unexpected public field/);
+q=clone();q.overview.images[0].file='https://example.com/private.jpg';assert.throws(()=>validatePublic(q),/Invalid image metadata/);
+q=clone();q.overview.images[0].license='unknown';assert.throws(()=>validatePublic(q),/Invalid image metadata/);
+q=clone();delete q.overview.charts;delete q.overview.images;delete q.overview.comparisons;validatePublic(q);
+console.log('PASS: overview chart and image validation; optional fields remain backward compatible');
