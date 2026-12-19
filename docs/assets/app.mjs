@@ -1,4 +1,4 @@
-import { loadPublicPlan, plannedPosition } from './model.mjs';
+import { loadPublicPlan, plannedPosition, travelProgress } from './model.mjs';
 import { expedition } from './expedition.mjs';
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, cls) => {
@@ -24,6 +24,9 @@ try {
   updated.dateTime = plan.updatedAt;
   $('meta').append(updated);
   const atlas = expedition(plan, typeName);
+  const progressCells = [];
+  const estimateFor = d => (plan.travelEstimates ?? []).find(e => e.date === d && e.status !== 'provisional');
+  const placeName = id => plan.places.find(p=>p.id===id)?.name ?? id;
   let previewTime = null;
   const preview = $('preview');
   preview.disabled = $('live').disabled = false;
@@ -60,9 +63,14 @@ try {
     $('preview-time').textContent = (previewTime === null ? 'Now: ' : 'Preview: ') + displayTime(t);
     preview.setAttribute('aria-valuetext', displayTime(Number(preview.value)));
     const pos = plannedPosition(plan, t);
+    const activeEstimate = (plan.travelEstimates ?? []).find(e => e.status !== 'provisional' && t >= Date.parse(e.start) && t < Date.parse(e.end));
+    for (const {node, estimate} of progressCells) node.textContent = placeName(estimate.destinationId) + ' · model ' + travelProgress(estimate,t).percent + '%';
     if (pos) {
       $('position').textContent =
         ` ${previewTime === null ? 'Planned location' : 'Simulated location'}: ${pos.segment.label} · ${pos.segment.status} · estimated, not GPS`;
+    } else if (activeEstimate) {
+      const q = travelProgress(activeEstimate,t);
+      $('position').textContent = 'Estimated drive to '+placeName(activeEstimate.destinationId)+' · '+q.percent+'% ('+q.miles+' of '+activeEstimate.miles+' mi) · '+activeEstimate.averageMph+' mph model, not GPS; mapped road path unavailable.';
     } else {
       $('position').textContent =
         (previewTime === null ? 'Planned location unavailable' : 'Preview location unavailable') +
@@ -85,6 +93,8 @@ try {
       $('details').append(
         make('p', `${typeName[a.type]} — ${a.title}${a.status ? ' (' + a.status + ')' : ''}`),
       );
+    const estimate = estimateFor(d.date);
+    if (estimate) $('details').append(make('p', 'Distance model: '+estimate.miles+' mi at '+estimate.averageMph+' mph; '+estimate.start+' to '+estimate.end+'; excludes stops. '+estimate.source));
     if (!d.activities.length) $('details').append(make('p', 'No activity selected.'));
     b.closest('.week').after($('details'));
     $('details').scrollIntoView({ block: 'nearest' });
@@ -146,12 +156,18 @@ try {
           'sr-only',
         ),
       );
+      const estimate = estimateFor(d.date);
+      if (estimate) {
+        const node = make('span', '', 'act travel');
+        b.append(node); progressCells.push({node,estimate});
+      }
       b.onclick = () => show(d, b);
       grid.append(b);
     }
     sect.append(grid);
     $('calendar').append(sect);
   }
+  update();
 } catch (e) {
   $('meta').textContent = 'Unable to load itinerary. Please try again later.';
   $('tools').hidden = true;

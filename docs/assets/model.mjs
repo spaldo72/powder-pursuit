@@ -183,6 +183,7 @@ export function validatePublic(snapshot) {
     'days',
     'segments',
     'overview',
+    'travelEstimates',
   ]);
   for (const x of p.places) exact(x, ['id', 'name', 'kind', 'status', 'coordinates', 'coordinateNote']);
   for (const x of p.days) {
@@ -193,6 +194,23 @@ export function validatePublic(snapshot) {
     exact(x, ['id', 'kind', 'status', 'label', 'start', 'end', 'geometrySource', 'path']);
     if (/synthetic|fixture/i.test(x.geometrySource))
       throw Error('Synthetic geometry cannot be published');
+  }
+  if (p.travelEstimates !== undefined) {
+    if (!Array.isArray(p.travelEstimates)) throw Error('Invalid travel estimates');
+    const ids = new Set(), placeIds = new Set(p.places.map(x=>x.id)), dayIds = new Set(p.days.map(x=>x.date));
+    let prior = -Infinity;
+    for (const e of p.travelEstimates) {
+      exact(e, ['id','date','originId','destinationId','status','start','end','miles','averageMph','source']);
+      const elapsed = Date.parse(e.end) - Date.parse(e.start);
+      if (!nonempty(e.id) || ids.has(e.id) || !dayIds.has(e.date) || !placeIds.has(e.originId) ||
+          !placeIds.has(e.destinationId) || e.originId === e.destinationId ||
+          !['fixed','selected','provisional'].includes(e.status) || !timed(e.start) || !timed(e.end) ||
+          e.start.slice(0,10) !== e.date || elapsed <= 0 || Date.parse(e.start) < prior ||
+          e.end.slice(0,10) > p.endDate || !Number.isFinite(e.miles) || e.miles <= 0 ||
+          !Number.isFinite(e.averageMph) || e.averageMph <= 0 || !nonempty(e.source) ||
+          Math.abs(elapsed - e.miles/e.averageMph*3600000) > 60000) throw Error('Invalid travel estimate');
+      ids.add(e.id); prior=Date.parse(e.end);
+    }
   }
   exact(p.overview, ['title', 'subtitle', 'sections', 'note', 'charts', 'comparisons', 'images']);
   const requireText = (o, fields) => { if (!fields.every(k => nonempty(o[k]))) throw Error('Invalid overview content'); };
@@ -220,6 +238,14 @@ export function validatePublic(snapshot) {
   for (const x of p.overview.sections) exact(x, ['title', 'body']);
 
   return p;
+}
+
+// Distance-only playback is separate from mapped road geometry.
+export function travelProgress(estimate, now) {
+  const t = typeof now === 'number' ? now : Date.parse(now);
+  if (!Number.isFinite(t)) return null;
+  const f = Math.max(0, Math.min(1, (t - Date.parse(estimate.start)) / (Date.parse(estimate.end) - Date.parse(estimate.start))));
+  return {percent: Math.round(100*f), miles: Math.round(estimate.miles*f)};
 }
 
 export async function loadPublicPlan() {

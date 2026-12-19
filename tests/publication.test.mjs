@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { validatePublic } from '../docs/assets/model.mjs';
+import { validatePublic, travelProgress } from '../docs/assets/model.mjs';
 const p = validatePublic(
   JSON.parse(fs.readFileSync(new URL('../docs/data/trip.json', import.meta.url))),
 );
@@ -51,3 +51,13 @@ q=clone();q.overview.images[0].file='https://example.com/private.jpg';assert.thr
 q=clone();q.overview.images[0].license='unknown';assert.throws(()=>validatePublic(q),/Invalid image metadata/);
 q=clone();delete q.overview.charts;delete q.overview.images;delete q.overview.comparisons;validatePublic(q);
 console.log('PASS: overview chart and image validation; optional fields remain backward compatible');
+
+const timedFixture=structuredClone(p);
+timedFixture.travelEstimates=[{id:'model',date:p.startDate,originId:p.places[0].id,destinationId:p.places[1].id,status:'selected',start:p.startDate+'T09:00:00-05:00',end:p.startDate+'T10:00:00-06:00',miles:130,averageMph:65,source:'test'}];
+validatePublic(timedFixture);
+assert.deepEqual(travelProgress(timedFixture.travelEstimates[0],p.startDate+'T15:00:00Z'),{percent:50,miles:65});
+assert.equal(travelProgress(timedFixture.travelEstimates[0],p.startDate+'T16:00:00Z').percent,100);
+assert.equal(travelProgress(timedFixture.travelEstimates[0],p.startDate+'T13:00:00Z').percent,0);
+const badEstimate=structuredClone(timedFixture);badEstimate.travelEstimates[0].miles=0;assert.throws(()=>validatePublic(badEstimate),/Invalid travel estimate/);
+badEstimate.travelEstimates[0].miles=130;badEstimate.travelEstimates[0].end=p.startDate+'T11:00:00-06:00';assert.throws(()=>validatePublic(badEstimate),/Invalid travel estimate/);
+console.log('PASS: distance-only progress, offset conversion and duration validation');

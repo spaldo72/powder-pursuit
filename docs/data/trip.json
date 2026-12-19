@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "tripId": "winter-2026-27",
-  "revision": 4,
-  "updatedAt": "2026-12-18T00:38:44-05:00",
-  "source": "Trip Brief Rev 1.4; accepted Option A; EVCI public regional handoff Dec 18; owner-approved horizon and overview update. Prior revision 3.",
+  "revision": 5,
+  "updatedAt": "2026-12-18T21:33:36-06:00",
+  "source": "Trip Brief Rev 1.4 and Option A; owner Dec 18 update: Kuttawa overnight, Atlanta departure 12:40 p.m. EST; public 65 mph distance model, prior Revision 4; EVCI operational Utah arrival window retained.",
   "startDate": "2026-12-18",
   "endDate": "2027-01-20",
   "publishClass": "approved-public",
@@ -183,6 +183,17 @@
         -119.88
       ],
       "coordinateNote": "Approximate locality pin from geographic reference knowledge; not independently verified resort, property or road coordinates."
+    },
+    {
+      "id": "kuttawa",
+      "name": "Kuttawa, KY",
+      "kind": "overnight",
+      "status": "selected",
+      "coordinates": [
+        37.06,
+        -88.12
+      ],
+      "coordinateNote": "Rounded town-level reference, USGS GNIS feature 495877; not lodging or GPS."
     }
   ],
   "days": [
@@ -192,7 +203,15 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Outbound travel • depart Atlanta 10:00 a.m. EST"
+          "title": "Atlanta to Kuttawa • owner-reported departure 12:40 p.m. EST; 352 mi estimated road distance, 65 mph model arrival 5:05 p.m. CST (excludes stops, not actual arrival).",
+          "placeId": "kuttawa",
+          "status": "selected"
+        },
+        {
+          "type": "rest",
+          "title": "Kuttawa overnight • selected town; next departure assumed 9 a.m. CST",
+          "placeId": "kuttawa",
+          "status": "selected"
         }
       ]
     },
@@ -202,7 +221,8 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Outbound travel"
+          "title": "Depart Kuttawa • 9 a.m. CST planning assumption; next overnight destination and arrival unresolved",
+          "placeId": "kuttawa"
         }
       ]
     },
@@ -212,7 +232,8 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Outbound travel • Aurora arrival planned"
+          "title": "Outbound travel • Aurora arrival planned",
+          "placeId": "aurora"
         }
       ]
     },
@@ -548,14 +569,30 @@
       ]
     }
   ],
-  "segments": [],
+  "segments": [
+    {
+      "id": "kuttawa-overnight",
+      "kind": "stay",
+      "status": "selected",
+      "label": "Kuttawa overnight · modeled 100% of day's drive",
+      "start": "2026-12-18T17:05:00-06:00",
+      "end": "2026-12-19T09:00:00-06:00",
+      "geometrySource": "Rounded public town reference from USGS GNIS feature 495877; modeled arrival and default next departure, not observed position or lodging.",
+      "path": [
+        [
+          37.06,
+          -88.12
+        ]
+      ]
+    }
+  ],
   "overview": {
     "title": "The road north",
     "subtitle": "A winter expedition in search of powder",
     "sections": [
       {
         "title": "The road west",
-        "body": "Atlanta departure is planned for 10 a.m. EST on December 18. Three locked travel days lead to Aurora, with winter tire installation on December 21. The Utah transfer departs at 10 a.m. MST; EVCI estimates arrival in the Sandy area at 10–11:30 p.m. MST, weather permitting. The indicative highway corridor is I-70, US-6 and I-15; winter weather may require a change. No verified road geometry is available."
+        "body": "Atlanta departure was reported at 12:40 p.m. EST on December 18; Kuttawa, Kentucky is the selected overnight town. The public model uses about 352 road miles at 65 mph, yielding a 5:05 p.m. CST modeled arrival before stops or delays. The next overnight town is unresolved; Aurora remains the December 20 target. Winter tire installation is December 21. The Utah transfer departs 10 a.m. MST; EVCI estimates arrival in the Sandy area at 10–11:30 p.m. MST, weather permitting. The separate 65 mph driving model gives 6:18 p.m. MST excluding stops. No mapped travel paths are available yet."
       },
       {
         "title": "First tracks in the Wasatch",
@@ -570,7 +607,7 @@
         "body": "Blue River arrival is targeted for January 12 at 3 p.m. property local time, with three protected heli-ski days January 13–15. The return begins after the final day on snow with a selected Kamloops overnight, then Atlanta is the January 20 target."
       }
     ],
-    "note": "Forecasts are dated planning evidence, not promises. Later regional stops and lessons remain conditional. The plan never tracks GPS. No moving marker until sourced geometry and complete time intervals are available.",
+    "note": "Forecasts are dated planning evidence, not promises. Later regional stops and lessons remain conditional. The website estimates progress from time and distance, not GPS. Town-level overnight markers are modeled; moving road markers require sourced geometry.",
     "charts": [
       {
         "id": "utah-forecast",
@@ -729,5 +766,31 @@
         "caption": "August 2006 — regional mountains; not heli-ski conditions"
       }
     ]
-  }
+  },
+  "travelEstimates": [
+    {
+      "id": "atlanta-kuttawa",
+      "date": "2026-12-18",
+      "originId": "atlanta",
+      "destinationId": "kuttawa",
+      "status": "selected",
+      "start": "2026-12-18T12:40:00-05:00",
+      "end": "2026-12-18T17:05:00-06:00",
+      "miles": 352,
+      "averageMph": 65,
+      "source": "Travelmath city-to-city road distance: https://www.travelmath.com/drive-distance/from/Atlanta%2C%2BGA/to/Kuttawa%2C%2BKY; owner-reported departure; arrival model only, excluding stops."
+    },
+    {
+      "id": "aurora-sandy",
+      "date": "2026-12-21",
+      "originId": "aurora",
+      "destinationId": "sandy",
+      "status": "selected",
+      "start": "2026-12-21T10:00:00-07:00",
+      "end": "2026-12-21T18:18:00-07:00",
+      "miles": 540,
+      "averageMph": 65,
+      "source": "EVCI Dec 18 regional handoff midpoint of 530–550 mi indicative corridor; owner 65 mph model, excluding stops; EVCI elapsed arrival 10–11:30 p.m. MST remains separate and weather dependent."
+    }
+  ]
 }
