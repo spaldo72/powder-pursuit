@@ -7,6 +7,7 @@ const snapshot = JSON.parse(fs.readFileSync('docs/data/trip.json'));
 const origin = 'http://localhost:8080/';
 const fixture = {
   ...snapshot,
+  travelEstimates: [],
   startDate: '2026-12-18',
   endDate: '2026-12-26',
   places: ['ski', 'lesson', 'heli', 'waypoint', 'other'].map((kind, i) => ({
@@ -204,11 +205,12 @@ async function run(browser) {
     {
       ...snapshot,
       revision: snapshot.revision + 1,
+      travelEstimates: [],
       places: [],
       segments: [],
       days: snapshot.days.map((d) => ({
         ...d,
-        activities: d.activities.map(({ placeId, ...a }) => a),
+        activities: d.activities.map(({ placeId, drive, ...a }) => a),
       })),
     },
   ]) {

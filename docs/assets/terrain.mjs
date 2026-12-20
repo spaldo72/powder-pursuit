@@ -241,6 +241,7 @@ export async function mountMap(makePin, select, reset, detach) {
     }
     function draw(next) {
       view = next;
+      $('road-credit').hidden = !view.segments.some(s => s.id.startsWith('pos01:'));
       paths();
       fit();
       pins();
