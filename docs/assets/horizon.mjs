@@ -1,8 +1,4 @@
-// Calendar arithmetic uses ISO dates, independent of UTC offsets and DST transitions.
-export function localDate(t) {
-  const d = new Date(t);
-  return new Date(t - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-}
+import { mstMidnight } from './mountain-time.mjs';
 
 export function mapWindow(plan, today, near) {
   const start = near ? today : plan.startDate;
@@ -29,13 +25,10 @@ export function mapWindow(plan, today, near) {
       entries: linked.get(p.id) ?? [],
     }))
     .sort((a, b) => (a.entries[0]?.date ?? 'z').localeCompare(b.entries[0]?.date ?? 'z'));
-  // Use the supplied local dates at each end. Midnight belongs to the next interval.
+  const firstInstant = mstMidnight(start);
+  const afterLastInstant = mstMidnight(end) + 86400000;
   const segments = plan.segments.filter(
-    (s) =>
-      !near ||
-      (s.start.slice(0, 10) <= end &&
-        (s.end.slice(0, 10) > start ||
-          (s.end.slice(0, 10) === start && !/^T00:00:00(\.0+)?(Z|[+-])/.test(s.end.slice(10))))),
+    (s) => !near || (Date.parse(s.start) < afterLastInstant && Date.parse(s.end) > firstInstant),
   );
   return { start, end, places, segments, unlinked };
 }

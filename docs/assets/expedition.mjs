@@ -1,4 +1,5 @@
-import { localDate, mapWindow } from './horizon.mjs';
+import { mapWindow } from './horizon.mjs';
+import { formatMst, mstDate } from './mountain-time.mjs';
 import { mountMap } from './terrain.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -56,7 +57,7 @@ function pin(members) {
 }
 
 export function expedition(plan, typeName) {
-  let today = localDate(Date.now());
+  let today = mstDate(Date.now());
   let near = today >= plan.startDate && today <= plan.endDate;
   let view, map, position, preview, active;
   const guide = $('guide'),
@@ -152,7 +153,7 @@ export function expedition(plan, typeName) {
         for (const s of view.segments)
           details.append(
             el('p', s.label + ' · ' + s.status),
-            el('small', s.start + ' to ' + s.end + ' · ' + s.geometrySource),
+            el('small', formatMst(s.start, true) + ' to ' + formatMst(s.end, true) + ' · ' + s.geometrySource),
           );
         list.append(details);
       }
@@ -224,7 +225,7 @@ export function expedition(plan, typeName) {
     update(pos, previewTime) {
       position = pos;
       preview = previewTime;
-      const now = localDate(Date.now());
+      const now = mstDate(Date.now());
       if (near && pos && !view.segments.includes(pos.segment) && preview !== null) {
         near = false;
         today = now;

@@ -103,7 +103,7 @@
       </section>
       <section class="panel playback" aria-label="Planned location">
         <div class="timeline">
-          <label for="preview">Preview trip time (UTC)</label>
+          <label for="preview">Preview trip time (MST)</label>
           <input id="preview" type="range" disabled step="60000" />
           <output id="preview-time" for="preview"></output>
           <button id="live" type="button" disabled>Return to now</button>
@@ -113,8 +113,7 @@
       <section class="panel" id="dates">
         <h2>Expedition calendar</h2>
         <p class="muted">
-          Dates are itinerary-local calendar dates. Select a day to see details. Unresolved days
-          will fill in as the itinerary is selected.
+          Select a day to see details. All times are in Mountain Standard Time (MST).
         </p>
         <div id="calendar"></div>
         <div id="details" aria-live="polite" aria-atomic="true"></div>

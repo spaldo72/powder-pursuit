@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { groups, localDate, mapWindow } from '../docs/assets/horizon.mjs';
+import { groups, mapWindow } from '../docs/assets/horizon.mjs';
+import { formatMst, mstDate, mstMidnight } from '../docs/assets/mountain-time.mjs';
 import { plannedPosition, validate } from '../docs/assets/model.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -9,8 +10,11 @@ const all = mapWindow(plan, plan.startDate, false);
 assert.equal(all.places.length, plan.places.length);
 assert.deepEqual(all.segments, plan.segments);
 assert.equal(JSON.stringify(plan), original);
-assert.equal(localDate(new Date(2026, 11, 31, 23, 45).getTime()), '2026-12-31');
-assert.equal(localDate(new Date(2027, 0, 1, 0, 1).getTime()), '2027-01-01');
+assert.equal(mstDate(Date.parse('2027-01-01T06:59:59Z')), '2026-12-31');
+assert.equal(mstDate(Date.parse('2027-01-01T07:00:00Z')), '2027-01-01');
+assert.equal(mstMidnight('2027-01-01'), Date.parse('2027-01-01T07:00:00Z'));
+assert.equal(formatMst('2027-07-05T19:00:00Z'), 'Jul 5, 2027, 12:00 PM MST');
+assert.equal(formatMst('2026-12-18T17:04:13-06:00', true), 'Dec 18, 2026, 4:04:13 PM MST');
 
 const fixture = {
   ...plan,
@@ -38,8 +42,8 @@ const fixture = {
     ],
   })),
   segments: [
-    ['2026-12-26T23:00:00-06:00', '2026-12-27T00:00:00-06:00'],
-    ['2026-12-27T00:00:00-06:00', '2026-12-27T01:00:00-06:00'],
+    ['2026-12-26T23:00:00-06:00', '2026-12-27T01:00:00-06:00'],
+    ['2026-12-27T01:00:00-06:00', '2026-12-27T02:00:00-06:00'],
     ['2027-01-03T23:00:00-06:00', '2027-01-04T01:00:00-06:00'],
     ['2027-01-04T02:00:00-06:00', '2027-01-04T03:00:00-06:00'],
   ].map(([start, end], i) => ({
@@ -83,5 +87,5 @@ assert.deepEqual(
   [[0, 1, 49], [80]],
 );
 console.log(
-  'PASS: rolling local horizon, offset boundaries, linkage, mixed status, empty dates, no mutation, overlapping markers',
+  'PASS: rolling MST horizon, offset boundaries, linkage, mixed status, empty dates, no mutation, overlapping markers',
 );

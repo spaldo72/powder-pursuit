@@ -1,6 +1,7 @@
 import { loadPublicPlan, plannedPosition, travelProgress } from './model.mjs';
 import { expedition } from './expedition.mjs';
 import { renderOverview } from './overview.mjs';
+import { formatMst, mstMidnight } from './mountain-time.mjs';
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, cls) => {
   let el = document.createElement(tag);
@@ -21,7 +22,7 @@ try {
   const plan = await loadPublicPlan();
   $('meta').textContent =
     `${plan.startDate} to ${plan.endDate} · ${plan.days.length} days · Revision ${plan.revision}`;
-  const updated = make('time', 'Updated ' + plan.updatedAt);
+  const updated = make('time', 'Updated ' + formatMst(plan.updatedAt, true));
   updated.dateTime = plan.updatedAt;
   $('meta').append(updated);
   const atlas = expedition(plan, typeName);
@@ -31,9 +32,8 @@ try {
   let previewTime = null;
   const preview = $('preview');
   preview.disabled = $('live').disabled = false;
-  // A local evening can fall on the following UTC date.
-  const first = Date.parse(plan.startDate + 'T00:00:00Z');
-  const last = Date.parse(plan.endDate + 'T00:00:00Z') + 86400000;
+  const first = mstMidnight(plan.startDate);
+  const last = mstMidnight(plan.endDate) + 86400000;
   preview.min = String(
     Math.floor(
       Math.min(first, plan.segments.length ? Date.parse(plan.segments[0].start) : first) / 60000,
@@ -44,12 +44,6 @@ try {
       Math.max(last, plan.segments.length ? Date.parse(plan.segments.at(-1).end) : last) / 60000,
     ) * 60000,
   );
-  const displayTime = (t) =>
-    new Intl.DateTimeFormat('en-US', {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-      timeZone: 'UTC',
-    }).format(t) + ' UTC';
   preview.addEventListener('input', () => {
     previewTime = Number(preview.value);
     update();
@@ -61,8 +55,8 @@ try {
   function update() {
     const t = previewTime ?? Date.now();
     preview.value = String(Math.min(Number(preview.max), Math.max(Number(preview.min), t)));
-    $('preview-time').textContent = (previewTime === null ? 'Now: ' : 'Preview: ') + displayTime(t);
-    preview.setAttribute('aria-valuetext', displayTime(Number(preview.value)));
+    $('preview-time').textContent = (previewTime === null ? 'Now: ' : 'Preview: ') + formatMst(t);
+    preview.setAttribute('aria-valuetext', formatMst(Number(preview.value)));
     const pos = plannedPosition(plan, t);
     const activeEstimate = (plan.travelEstimates ?? []).find(e => e.status !== 'provisional' && t >= Date.parse(e.start) && t < Date.parse(e.end));
     for (const {node, estimate} of progressCells) node.textContent = placeName(estimate.destinationId) + ' · model ' + travelProgress(estimate,t).percent + '%';
@@ -95,7 +89,13 @@ try {
         make('p', `${typeName[a.type]} — ${a.title}${a.status ? ' (' + a.status + ')' : ''}`),
       );
     const estimate = estimateFor(d.date);
-    if (estimate) $('details').append(make('p', 'Distance model: '+estimate.miles+' mi at '+estimate.averageMph+' mph; '+estimate.start+' to '+estimate.end+'; excludes stops. '+estimate.source));
+    if (estimate) {
+      const departure = formatMst(estimate.start, true);
+      const arrival = formatMst(estimate.end, true);
+      $('details').append(
+        make('p', `Distance model: ${estimate.miles} mi at ${estimate.averageMph} mph. ${departure} to ${arrival}, excluding stops. ${estimate.source}`),
+      );
+    }
     if (!d.activities.length) $('details').append(make('p', 'No activity selected.'));
     b.closest('.week').after($('details'));
     $('details').scrollIntoView({ block: 'nearest' });
