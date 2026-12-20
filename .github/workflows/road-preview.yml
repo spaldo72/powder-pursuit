@@ -1,0 +1,52 @@
+name: POS-01 road preview
+on:
+  push:
+    branches: [develop/pos-01]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check candidate
+        run: |
+          for f in docs/assets/*.mjs routing/*.mjs tests/*.mjs tests/*.cjs; do node --check "$f"; done
+          node tests/model.test.mjs
+          node tests/map.test.mjs
+          node tests/publication.test.mjs
+          node --test tests/routing.test.mjs
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+          sparse-checkout: |
+            docs/data
+      - name: Model the current public snapshot without publishing
+        env:
+          OSRM_ORIGIN: ${{ vars.POS01_OSRM_ORIGIN }}
+        run: |
+          git -C production rev-parse HEAD
+          blob=$(git -C production rev-parse HEAD:docs/data/trip.json)
+          mkdir preview
+          options=()
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && -n "$OSRM_ORIGIN" ]]; then
+            cp -R routing/roads preview/roads
+            options=(--osrm "$OSRM_ORIGIN" --cache preview/roads)
+          fi
+          node routing/cli.mjs --input production/docs/data/trip.json --expect-blob "$blob" \
+            "${options[@]}" --out preview/draft.json | tee preview/report.json
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pos-01-review
+          path: preview/
+          retention-days: 5

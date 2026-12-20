@@ -7,6 +7,7 @@ const snapshot = JSON.parse(fs.readFileSync('docs/data/trip.json'));
 const origin = 'http://localhost:8080/';
 const fixture = {
   ...snapshot,
+  travelEstimates: [],
   startDate: '2026-12-18',
   endDate: '2026-12-26',
   places: ['ski', 'lesson', 'heli', 'waypoint', 'other'].map((kind, i) => ({
@@ -204,11 +205,12 @@ async function run(browser) {
     {
       ...snapshot,
       revision: snapshot.revision + 1,
+      travelEstimates: [],
       places: [],
       segments: [],
       days: snapshot.days.map((d) => ({
         ...d,
-        activities: d.activities.map(({ placeId, ...a }) => a),
+        activities: d.activities.map(({ placeId, drive, ...a }) => a),
       })),
     },
   ]) {
@@ -219,15 +221,21 @@ async function run(browser) {
     assert.equal(await page.locator('.day').count(), plan.days.length);
     assert((await page.innerText('#meta')).includes('Revision ' + plan.revision));
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.click('nav a[href="overview.html"]');
-    await page.waitForSelector('#story p');
-    assert((await page.innerText('#story')).includes('Revision ' + plan.revision));
+    await page.click('nav a[href="#overview"]');
+    await page.waitForURL(origin + '#overview');
+    await page.waitForSelector('#overview #story p');
+    assert.equal(await page.innerText('#overview-title'), plan.overview.title);
+    assert.equal(await page.locator('#dates + #overview').count(), 1);
     assert.equal(await page.locator('.chart-panel').count(), plan.overview.charts?.length ?? 0);
     assert.equal(await page.locator('.gallery figure').count(), plan.overview.images?.length ?? 0);
     await audit();
-    await page.click('header a');
+    await page.click('nav a[href="#dates"]');
+    await page.waitForURL(origin + '#dates');
     await page.waitForSelector('.day');
   }
+  await page.goto(origin + 'overview.html');
+  await page.waitForURL(origin + 'index.html#overview');
+  await page.waitForSelector('#overview #story p');
   plan = { ...snapshot, publishClass: 'private-draft' };
   await page.goto(origin);
   assert.equal(await page.locator('.day').count(), 0);

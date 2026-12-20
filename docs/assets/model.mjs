@@ -185,10 +185,29 @@ export function validatePublic(snapshot) {
     'overview',
     'travelEstimates',
   ]);
-  for (const x of p.places) exact(x, ['id', 'name', 'kind', 'status', 'coordinates', 'coordinateNote']);
+  const driveIds = new Set();
+  const places = new Map(p.places.map(x => [x.id, x]));
+  for (const x of p.places) {
+    exact(x, ['id', 'name', 'kind', 'status', 'coordinates', 'coordinateNote', 'timeZone']);
+    if (x.timeZone !== undefined) {
+      if (!nonempty(x.timeZone) || !x.timeZone.startsWith('America/')) throw Error('Invalid time zone');
+      new Intl.DateTimeFormat('en', { timeZone: x.timeZone });
+    }
+  }
   for (const x of p.days) {
     exact(x, ['date', 'status', 'activities']);
-    for (const a of x.activities) exact(a, ['type', 'title', 'placeId', 'status']);
+    for (const a of x.activities) {
+      exact(a, ['type', 'title', 'placeId', 'status', 'drive']);
+      if (a.drive === undefined) continue;
+      exact(a.drive, ['id', 'originId', 'departure']);
+      const { id, originId, departure = 'default' } = a.drive;
+      if (a.type !== 'travel' || !nonempty(id) || driveIds.has(id) ||
+          !places.has(originId) || !places.has(a.placeId) || originId === a.placeId ||
+          (departure !== 'default' && (!timed(departure) || !departure.startsWith(x.date) ||
+            departure.length !== 25)))
+        throw Error('Invalid intercity drive');
+      driveIds.add(id);
+    }
   }
   for (const x of p.segments) {
     exact(x, ['id', 'kind', 'status', 'label', 'start', 'end', 'geometrySource', 'path']);
@@ -211,6 +230,16 @@ export function validatePublic(snapshot) {
           Math.abs(elapsed - e.miles/e.averageMph*3600000) > 60000) throw Error('Invalid travel estimate');
       ids.add(e.id); prior=Date.parse(e.end);
     }
+  }
+  for (const segment of p.segments) {
+    if (!segment.id.startsWith('pos01:')) continue;
+    const e = p.travelEstimates?.find(item => 'pos01:' + item.id === segment.id);
+    if (!e || segment.kind !== 'travel' || segment.start !== e.start || segment.end !== e.end ||
+        segment.status !== e.status || e.averageMph !== 65 ||
+        Math.abs(Date.parse(e.end) - Date.parse(e.start) - e.miles * 3600000 / 65) > 501)
+      throw Error('Mapped drive and estimate disagree');
+    checkRoad(segment.path, e.miles * 1609.344, places.get(e.originId).coordinates,
+      places.get(e.destinationId).coordinates);
   }
   exact(p.overview, ['title', 'subtitle', 'sections', 'note', 'charts', 'comparisons', 'images']);
   const requireText = (o, fields) => { if (!fields.every(k => nonempty(o[k]))) throw Error('Invalid overview content'); };
@@ -238,6 +267,25 @@ export function validatePublic(snapshot) {
   for (const x of p.overview.sections) exact(x, ['title', 'body']);
 
   return p;
+}
+
+// Sanity checks for full-resolution intercity routes. Source review still matters.
+export function checkRoad(path, meters, origin, destination) {
+  if (!Number.isFinite(meters) || meters <= 0) throw Error('Invalid road distance');
+  if (!Array.isArray(path) || path.length < 3 || !path.every(coordinate))
+    throw Error('Invalid road geometry');
+  if (distance(origin, path[0]) > 1 || distance(destination, path.at(-1)) > 1)
+    throw Error('Road endpoints too far from public pins');
+  const [a, b] = path[0], [c, d] = path.at(-1);
+  if (!path.some(([x, y]) => Math.abs((x - a) * (d - b) - (y - b) * (c - a)) > 1e-10))
+    throw Error('Straight-line geometry is not a road');
+  let km = 0;
+  for (let i = 1; i < path.length; ++i) {
+    const step = distance(path[i - 1], path[i]);
+    if (step > 10) throw Error('Gap in road geometry');
+    km += step;
+  }
+  if (Math.abs(km * 1000 - meters) > meters * 0.02) throw Error('Inconsistent road distance');
 }
 
 // Distance-only playback is separate from mapped road geometry.

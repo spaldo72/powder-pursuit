@@ -53,6 +53,7 @@ q=clone();delete q.overview.charts;delete q.overview.images;delete q.overview.co
 console.log('PASS: overview chart and image validation; optional fields remain backward compatible');
 
 const timedFixture=structuredClone(p);
+timedFixture.segments=[];
 timedFixture.travelEstimates=[{id:'model',date:p.startDate,originId:p.places[0].id,destinationId:p.places[1].id,status:'selected',start:p.startDate+'T09:00:00-05:00',end:p.startDate+'T10:00:00-06:00',miles:130,averageMph:65,source:'test'}];
 validatePublic(timedFixture);
 assert.deepEqual(travelProgress(timedFixture.travelEstimates[0],p.startDate+'T15:00:00Z'),{percent:50,miles:65});

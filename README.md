@@ -2,6 +2,12 @@
 
 [Map and calendar](https://spaldo72.github.io/powder-pursuit/) · [Overview](https://spaldo72.github.io/powder-pursuit/#overview) · [Public snapshot](docs/data/trip.json) · [Deployment history](https://github.com/spaldo72/powder-pursuit/actions/workflows/pages.yml)
 
+## POS-01 road preview
+
+[Producer instructions and routing terms](routing/README.md) · [Timing assertions and browser captures](qualification/pos-01/README.md) · [Read-only cloud preview](.github/workflows/road-preview.yml)
+
+Run `node routing/cli.mjs` to model established intercity drives using reviewed OSRM paths. Default execution prints a report and leaves the site untouched. The candidate changes no accepted itinerary data. Independent review and owner acceptance are pending.
+
 ## MAP-01 expedition map
 
 The map, calendar, overview, charts and image gallery use a single validated public snapshot. During the trip, the map opens on today plus seven days using the viewer’s local calendar. Full expedition includes all places, including those with no linked dates. Tap a numbered group to zoom or choose a destination from the list. A marker represents the named place and its status. Its count includes nearby pins, which may have different statuses. The guide shows linked activities and their own certainty. Unlinked activities stay separate. No place is inferred from narrative text.
@@ -27,6 +33,7 @@ Run these commands from the repository root with Node 22 or compatible and Pytho
 node tests/model.test.mjs
 node tests/map.test.mjs
 node tests/publication.test.mjs
+node --test tests/routing.test.mjs
 node --check docs/assets/app.mjs
 node --check docs/assets/terrain.mjs
 node --check docs/assets/expedition.mjs
