@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "tripId": "winter-2026-27",
-  "revision": 7,
-  "updatedAt": "2026-12-20T14:13:11.460Z",
-  "source": "Trip Brief Rev 1.4 and Option A; owner Dec 18 update: Kuttawa overnight, Atlanta departure 12:40 p.m. EST; public 65 mph distance model, prior Revision 4; EVCI operational Utah arrival window retained. POS-01 independent review adds the sourced Atlanta–Kuttawa road model from OSRM and OpenStreetMap. On December 20 the owner selected I-70, US-6 and I-15 from Aurora to Sandy. Revision 7 adds the independently reviewed POS-01 OSRM/OpenStreetMap road model. The EVCI Dec 18 operational window remains separate.",
+  "revision": 8,
+  "updatedAt": "2026-12-20T07:16:44-07:00",
+  "source": "Trip Brief Rev 1.4 and Option A; owner Dec 18 update: Kuttawa overnight, Atlanta departure 10:40 a.m. MST; public 65 mph distance model, prior Revision 4; EVCI operational Utah arrival window retained. POS-01 independent review adds the sourced Atlanta–Kuttawa road model from OSRM and OpenStreetMap. On December 20 the owner selected I-70, US-6 and I-15 from Aurora to Sandy. Revision 7 adds the independently reviewed POS-01 OSRM/OpenStreetMap road model. The EVCI Dec 18 operational window remains separate. On December 20 the owner requested Mountain Standard Time for all displayed times.",
   "startDate": "2026-12-18",
   "endDate": "2027-01-20",
   "publishClass": "approved-public",
@@ -203,13 +203,13 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Atlanta to Kuttawa • owner-reported departure 12:40 p.m. EST; 351.23 mi mapped road distance, 65 mph model arrival 5:04 p.m. CST (excludes stops, not actual arrival).",
+          "title": "Atlanta to Kuttawa • owner-reported departure 10:40 a.m. MST; 351.23 mi mapped road distance, 65 mph model arrival 4:04 p.m. MST (excludes stops, not actual arrival).",
           "placeId": "kuttawa",
           "status": "selected"
         },
         {
           "type": "rest",
-          "title": "Kuttawa overnight • selected town; next departure assumed 9 a.m. CST",
+          "title": "Kuttawa overnight • selected town; next departure assumed 8 a.m. MST",
           "placeId": "kuttawa",
           "status": "selected"
         }
@@ -221,7 +221,7 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Depart Kuttawa • 9 a.m. CST planning assumption; next overnight destination and arrival unresolved",
+          "title": "Depart Kuttawa • 8 a.m. MST planning assumption; next overnight destination and arrival unresolved",
           "placeId": "kuttawa"
         }
       ]
@@ -494,7 +494,7 @@
       "activities": [
         {
           "type": "travel",
-          "title": "Blue River arrival target • 3:00 p.m. property local time"
+          "title": "Blue River arrival target • 3:00 p.m. MST"
         }
       ]
     },
@@ -8011,7 +8011,7 @@
     "sections": [
       {
         "title": "The road west",
-        "body": "Atlanta departure was reported at 12:40 p.m. EST on December 18; Kuttawa, Kentucky is the selected overnight town. The public model uses 351.23 mapped road miles at 65 mph, yielding a 5:04 p.m. CST modeled arrival before stops or delays. The next overnight town is unresolved; Aurora remains the December 20 target. Winter tire installation is December 21. The Utah transfer departs 10 a.m. MST on I-70, US-6 and I-15. At 65 mph the 526.64-mile route gives a 6:06 p.m. MST modeled arrival before stops or delays. EVCI estimates arrival in the Sandy area at 10–11:30 p.m. MST, weather permitting. The slider follows the mapped road paths for Atlanta–Kuttawa and Aurora–Sandy during their modeled drive windows."
+        "body": "Atlanta departure was reported at 10:40 a.m. MST on December 18; Kuttawa, Kentucky is the selected overnight town. The public model uses 351.23 mapped road miles at 65 mph, yielding a 4:04 p.m. MST modeled arrival before stops or delays. The next overnight town is unresolved; Aurora remains the December 20 target. Winter tire installation is December 21. The Utah transfer departs 10 a.m. MST on I-70, US-6 and I-15. At 65 mph the 526.64-mile route gives a 6:06 p.m. MST modeled arrival before stops or delays. EVCI estimates arrival in the Sandy area at 10–11:30 p.m. MST, weather permitting. The slider follows the mapped road paths for Atlanta–Kuttawa and Aurora–Sandy during their modeled drive windows."
       },
       {
         "title": "First tracks in the Wasatch",
@@ -8019,11 +8019,11 @@
       },
       {
         "title": "North through the Rockies",
-        "body": "The provisional continuation leads through the Jackson area, Big Sky, Cranbrook and Revelstoke, then Sun Peaks. The detailed planning window extends seven days ahead, through December 25; later regions are not firm daily ski assignments. The provisional December 26 Jackson transfer has a default 9 a.m. local departure assumption; arrival is unresolved."
+        "body": "The provisional continuation leads through the Jackson area, Big Sky, Cranbrook and Revelstoke, then Sun Peaks. The detailed planning window extends seven days ahead, through December 25; later regions are not firm daily ski assignments. The provisional December 26 Jackson transfer has a default 9 a.m. MST departure assumption; arrival is unresolved."
       },
       {
         "title": "Blue River finale",
-        "body": "Blue River arrival is targeted for January 12 at 3 p.m. property local time, with three protected heli-ski days January 13–15. The return begins after the final day on snow with a selected Kamloops overnight, then Atlanta is the January 20 target."
+        "body": "Blue River arrival is targeted for January 12 at 3 p.m. MST, with three protected heli-ski days January 13–15. The return begins after the final day on snow with a selected Kamloops overnight, then Atlanta is the January 20 target."
       }
     ],
     "note": "Forecasts are dated planning evidence, not promises. Later regional stops and lessons remain conditional. The website estimates progress from time and distance, not GPS. Town-level overnight markers are modeled; moving road markers require sourced geometry.",
