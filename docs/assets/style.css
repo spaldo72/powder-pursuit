@@ -171,9 +171,6 @@ a:focus-visible {
   background: #ebeff2;
   color: #4c5c69;
 }
-.overview {
-  background: #e2f1f5;
-}
 #details {
   border-top: 1px solid #e3ebef;
   margin-top: 1rem;
@@ -188,8 +185,93 @@ footer {
   max-width: 70ch;
   font-size: 1.05rem;
 }
-.story h2 {
+.story h3 {
   margin-top: 1.5rem;
+}
+.route-card {
+  max-width: 70ch;
+  background: #f1f6f8;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid #dbe7ee;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+.route-card.selected {
+  background: #e7f4f1;
+  border-color: #127e73;
+}
+.route-card h4,
+.route-card p {
+  margin: 0;
+}
+.route-card h4,
+.route-status {
+  display: inline-block;
+  margin-right: 0.6rem;
+}
+.route-status {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #116152;
+}
+.route-card p {
+  margin-top: 0.3rem;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.gallery figure {
+  margin: 0;
+  border: 1px solid #dbe7ee;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f2f7fa;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #dce9ef;
+}
+.gallery img[hidden] {
+  display: none;
+}
+.gallery figcaption {
+  padding: 0.75rem;
+  font-size: 0.84rem;
+}
+.chart-panel {
+  border-top: 1px solid #dbe7ee;
+  margin-top: 1.5rem;
+}
+.bars {
+  max-width: 70ch;
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(50px, 2fr) 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+.bartrack {
+  background: #e3edf3;
+  border-radius: 4px;
+  height: 1rem;
+  overflow: hidden;
+}
+.barfill {
+  height: 100%;
+  background: #14799d;
+  border-radius: 4px;
 }
 @media (max-width: 480px) {
   .wrap {

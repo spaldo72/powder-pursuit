@@ -20,13 +20,12 @@
         </h1>
         <span class="season">Winter 2026–27</span>
         <nav aria-label="Expedition">
-          <a href="#atlas" aria-current="page">Map</a><a href="#dates">Calendar</a
-          ><a href="overview.html">Overview ↗</a>
+          <a href="#atlas">Map</a><a href="#dates">Calendar</a><a href="#overview">Overview</a>
         </nav>
       </div>
     </header>
     <main class="wrap">
-      <noscript>Enable JavaScript to view the map and calendar.</noscript>
+      <noscript>Enable JavaScript to view the map, calendar and overview.</noscript>
       <section id="atlas" aria-labelledby="map-title">
         <div class="atlas-head">
           <div>
@@ -110,7 +109,6 @@
         <p id="position" role="status">Loading planned location…</p>
       </section>
       <section class="panel" id="dates">
-        <p class="eyebrow">02 / THE DAYS</p>
         <h2>Expedition calendar</h2>
         <p class="muted">
           Dates are itinerary-local calendar dates. Select a day to see details. Unresolved days
@@ -119,11 +117,10 @@
         <div id="calendar"></div>
         <div id="details" aria-live="polite" aria-atomic="true"></div>
       </section>
-      <section class="panel overview">
-        <p class="eyebrow">03 / THE STORY</p>
-        <h2>The winter expedition</h2>
-        <p>Explore the road trip, powder pursuit and Blue River finale.</p>
-        <a class="link" href="overview.html">Explore the trip overview →</a>
+      <section class="panel story" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Trip overview</h2>
+        <p class="lead" id="overview-subtitle"></p>
+        <div id="story"></div>
       </section>
     </main>
     <footer class="wrap">

@@ -1,6 +1,6 @@
 # Powder Pursuit · Winter 2026–27
 
-[Map and calendar](https://spaldo72.github.io/powder-pursuit/) · [Overview](https://spaldo72.github.io/powder-pursuit/overview.html) · [Public snapshot](docs/data/trip.json) · [Deployment history](https://github.com/spaldo72/powder-pursuit/actions/workflows/pages.yml)
+[Map and calendar](https://spaldo72.github.io/powder-pursuit/) · [Overview](https://spaldo72.github.io/powder-pursuit/#overview) · [Public snapshot](docs/data/trip.json) · [Deployment history](https://github.com/spaldo72/powder-pursuit/actions/workflows/pages.yml)
 
 ## MAP-01 expedition map
 
@@ -39,6 +39,6 @@ Open [the preview](http://127.0.0.1:8000/). See [MAP-01 qualification](QUALIFICA
 
 The owner authorized public access on December 17, 2026. The [contract](PUBLISHING_CONTRACT.md) sets the scope. Public history can be copied. Keep private data out of every commit, including addresses, lodging details, reservation references, actual positions, finances, work and leave records, private source documents and credentials. Review narrative text and coordinates manually.
 
-For accepted itinerary changes, read the current contract, snapshot and blob SHA first. Update only `docs/data/trip.json`, advance its revision, validate, and use the previous SHA to guard against concurrent edits. Preserve uncertainty. GitHub Pages must use GitHub Actions. Only a successful validation on `main` can release the `docs/` artifact. Check the run, both pages, the map and the live data revision after each publication.
+For accepted itinerary changes, read the current contract, snapshot and blob SHA first. Update only `docs/data/trip.json`, advance its revision, validate, and use the previous SHA to guard against concurrent edits. Preserve uncertainty. GitHub Pages must use GitHub Actions. Only a successful validation on `main` can release the `docs/` artifact. Check the run, the map, the overview and the live data revision after each publication.
 
 See the [development rules](AGENTS.md), [deployment assignment](CODEX_ASSIGNMENT.md), [local qualification](QUALIFICATION.md) and [project instruction addendum](PROJECT_INSTRUCTIONS_ADDENDUM.md).

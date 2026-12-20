@@ -1,5 +1,6 @@
 import { loadPublicPlan, plannedPosition, travelProgress } from './model.mjs';
 import { expedition } from './expedition.mjs';
+import { renderOverview } from './overview.mjs';
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, cls) => {
   let el = document.createElement(tag);
@@ -168,6 +169,7 @@ try {
     $('calendar').append(sect);
   }
   update();
+  renderOverview(plan.overview);
 } catch (e) {
   $('meta').textContent = 'Unable to load itinerary. Please try again later.';
   $('tools').hidden = true;
@@ -176,4 +178,5 @@ try {
   $('position').textContent = 'No reliable planned position available.';
   $('preview').disabled = true;
   $('live').disabled = true;
+  $('story').textContent = 'Overview unavailable. Please try again later.';
 }
