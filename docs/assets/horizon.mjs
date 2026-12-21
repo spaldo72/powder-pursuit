@@ -44,3 +44,23 @@ export function groups(points, project) {
   }
   return result;
 }
+
+// Playback ranges are independent of the map filter and use fixed MST.
+const dayMs = 86400000;
+const minuteMs = 60000;
+export function playbackWindows(plan) {
+  const first = mstMidnight(plan.startDate);
+  const afterLast = mstMidnight(plan.endDate) + dayMs;
+  const windows = [];
+  for (let start = first; start < afterLast; start += 7 * dayMs) {
+    windows.push({ start, end: Math.min(start + 7 * dayMs, afterLast) - minuteMs });
+  }
+  return windows;
+}
+export function playbackWindowIndex(windows, instant) {
+  const index = windows.findIndex((w, i) => instant < w.end + minuteMs && (i === 0 || instant >= w.start));
+  return index < 0 ? windows.length - 1 : index;
+}
+export function clampPlayback(instant, window) {
+  return Math.min(window.end, Math.max(window.start, instant));
+}

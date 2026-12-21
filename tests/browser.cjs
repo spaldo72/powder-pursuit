@@ -136,7 +136,20 @@ async function run(browser) {
     await page.waitForSelector('#expand:visible');
     await fits();
     await audit();
-    assert.equal(await page.locator('.destination').count(), 4);
+    assert.equal(await page.locator('.destination').count(), 5);
+    assert.equal(await page.locator('#all').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#preview-period option').count(), 3);
+    assert.equal(await page.locator('#preview').getAttribute('min'), String(Date.parse('2026-12-18T07:00:00Z')));
+    assert.equal(await page.locator('#preview').getAttribute('max'), String(Date.parse('2026-12-25T06:59:00Z')));
+    await page.selectOption('#preview-period','1');
+    assert.equal(await page.locator('#preview').getAttribute('min'), String(Date.parse('2026-12-25T07:00:00Z')));
+    assert.equal(await page.locator('#preview').getAttribute('max'), String(Date.parse('2026-12-27T06:59:00Z')));
+    assert.equal(await page.locator('#map .estimate').count(), 0);
+    await page.click('#live');
+    assert.equal(await page.locator('#preview-period').inputValue(), '0');
+    await page.selectOption('#preview-period','all');
+    assert.equal(await page.locator('#preview').getAttribute('max'), String(Date.parse('2026-12-27T06:59:00Z')));
+    await page.click('#live');
     for (const state of ['fixed', 'selected', 'provisional'])
       assert(await page.locator('.destination .' + state).count());
     assert.equal(await page.locator('#map .estimate').count(), 1);
@@ -162,6 +175,7 @@ async function run(browser) {
     await page.click('#all');
     assert.equal(await page.locator('.destination').count(), 5);
     await page.click('#week');
+    assert.equal(await page.locator('.destination').count(), 4);
     if (width === 1440) {
       await page.click('#plus');
       await page.waitForFunction(() => !testMap.isMoving());

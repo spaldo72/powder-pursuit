@@ -58,7 +58,7 @@ function pin(members) {
 
 export function expedition(plan, typeName) {
   let today = mstDate(Date.now());
-  let near = today >= plan.startDate && today <= plan.endDate;
+  let near = false; // Open with all known expedition destinations.
   let view, map, position, preview, active;
   const guide = $('guide'),
     list = $('place-list');
@@ -226,7 +226,8 @@ export function expedition(plan, typeName) {
       position = pos;
       preview = previewTime;
       const now = mstDate(Date.now());
-      if (near && pos && !view.segments.includes(pos.segment) && preview !== null) {
+      const previewDate = preview == null ? null : mstDate(preview);
+      if (near && previewDate !== null && (previewDate < view.start || previewDate > view.end || (pos && !view.segments.includes(pos.segment)))) {
         near = false;
         today = now;
         render();

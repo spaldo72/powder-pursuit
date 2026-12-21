@@ -103,8 +103,11 @@
       </section>
       <section class="panel playback" aria-label="Planned location">
         <div class="timeline">
+          <label for="preview-period">Preview date range (MST)</label>
+          <select id="preview-period" disabled></select>
           <label for="preview">Preview trip time (MST)</label>
-          <input id="preview" type="range" disabled step="60000" />
+          <input id="preview" type="range" disabled step="60000" aria-describedby="preview-start preview-end" />
+          <div class="preview-bounds"><span id="preview-start"></span><span id="preview-end"></span></div>
           <output id="preview-time" for="preview"></output>
           <button id="live" type="button" disabled>Return to now</button>
         </div>

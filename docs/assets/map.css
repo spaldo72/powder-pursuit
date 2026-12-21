@@ -689,3 +689,29 @@
     overflow: auto;
   }
 }
+
+/* Seven-day playback windows: touch-friendly native selection and clear endpoints. */
+.playback #preview-period {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+  border: 1px solid #b8cbd6;
+  border-radius: 8px;
+  background: #fff;
+  color: #173349;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1rem;
+}
+.playback #preview { min-height: 34px; margin: 0; }
+.preview-bounds {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .76rem;
+  color: #526879;
+}
+.preview-bounds span { min-width: 0; }
+.preview-bounds span:last-child { text-align: right; }

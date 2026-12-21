@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { groups, mapWindow } from '../docs/assets/horizon.mjs';
+import { groups, mapWindow, playbackWindows, playbackWindowIndex, clampPlayback } from '../docs/assets/horizon.mjs';
 import { formatMst, mstDate, mstMidnight } from '../docs/assets/mountain-time.mjs';
 import { plannedPosition, validate } from '../docs/assets/model.mjs';
 import { readFileSync } from 'node:fs';
@@ -89,3 +89,24 @@ assert.deepEqual(
 console.log(
   'PASS: rolling MST horizon, offset boundaries, linkage, mixed status, empty dates, no mutation, overlapping markers',
 );
+
+const windows = playbackWindows({startDate:'2026-12-18',endDate:'2027-01-20'});
+assert.equal(windows.length,5);
+assert.deepEqual(windows.map(w=>[mstDate(w.start),mstDate(w.end)]),[
+  ['2026-12-18','2026-12-24'],['2026-12-25','2026-12-31'],
+  ['2027-01-01','2027-01-07'],['2027-01-08','2027-01-14'],['2027-01-15','2027-01-20']
+]);
+assert.equal(windows[0].end-windows[0].start,7*86400000-60000);
+assert.equal(windows.at(-1).end-windows.at(-1).start,6*86400000-60000);
+for(let j=1;j<windows.length;j++) {
+  assert.equal(windows[j-1].end+60000,windows[j].start);
+  assert.equal(playbackWindowIndex(windows,windows[j].start-1),j-1);
+  assert.equal(playbackWindowIndex(windows,windows[j].start),j);
+}
+assert.equal(playbackWindowIndex(windows,windows[0].start-86400000),0);
+assert.equal(playbackWindowIndex(windows,windows.at(-1).end+86400000),4);
+assert.equal(clampPlayback(windows[0].start,windows[2]),windows[2].start);
+assert.equal(clampPlayback(windows.at(-1).end,windows[2]),windows[2].end);
+assert.equal(clampPlayback(windows[2].start+12345,windows[2]),windows[2].start+12345);
+assert.equal(playbackWindows({startDate:'2027-01-01',endDate:'2027-01-01'}).length,1);
+console.log('PASS: seven-day playback windows, clipped final week, MST boundaries, clamping, outside-trip handling');

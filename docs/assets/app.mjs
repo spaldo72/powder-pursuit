@@ -1,7 +1,8 @@
 import { loadPublicPlan, plannedPosition, travelProgress } from './model.mjs';
 import { expedition } from './expedition.mjs';
 import { renderOverview } from './overview.mjs';
-import { formatMst, mstMidnight } from './mountain-time.mjs';
+import { formatMst } from './mountain-time.mjs';
+import { playbackWindows, playbackWindowIndex, clampPlayback } from './horizon.mjs';
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, cls) => {
   let el = document.createElement(tag);
@@ -32,29 +33,52 @@ try {
   let previewTime = null;
   const preview = $('preview');
   preview.disabled = $('live').disabled = false;
-  const first = mstMidnight(plan.startDate);
-  const last = mstMidnight(plan.endDate) + 86400000;
-  preview.min = String(
-    Math.floor(
-      Math.min(first, plan.segments.length ? Date.parse(plan.segments[0].start) : first) / 60000,
-    ) * 60000,
-  );
-  preview.max = String(
-    Math.ceil(
-      Math.max(last, plan.segments.length ? Date.parse(plan.segments.at(-1).end) : last) / 60000,
-    ) * 60000,
-  );
+  const period = $('preview-period');
+  const windows = playbackWindows(plan);
+  const full = { start: windows[0].start, end: windows.at(-1).end };
+  const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Etc/GMT+7' });
+  const rangeLabel = w => dateLabel.format(w.start) + ' – ' + dateLabel.format(w.end);
+  for (const [index, w] of windows.entries()) {
+    const option = make('option', rangeLabel(w));
+    option.value = String(index);
+    period.append(option);
+  }
+  const allOption = make('option', 'Entire expedition');
+  allOption.value = 'all';
+  period.append(allOption);
+  const chosenWindow = () => period.value === 'all' ? full : windows[Number(period.value)];
+  function setBounds() {
+    const w = chosenWindow();
+    preview.min = String(w.start);
+    preview.max = String(w.end);
+    $('preview-start').textContent = formatMst(w.start);
+    $('preview-end').textContent = formatMst(w.end);
+  }
+  function selectCurrentWindow() {
+    period.value = String(playbackWindowIndex(windows, Date.now()));
+    setBounds();
+  }
+  period.disabled = false;
+  selectCurrentWindow();
+  period.addEventListener('change', () => {
+    const t = previewTime ?? Date.now();
+    setBounds();
+    previewTime = clampPlayback(t, chosenWindow());
+    update();
+  });
   preview.addEventListener('input', () => {
     previewTime = Number(preview.value);
     update();
   });
   $('live').onclick = () => {
     previewTime = null;
+    selectCurrentWindow();
     update();
   };
   function update() {
     const t = previewTime ?? Date.now();
-    preview.value = String(Math.min(Number(preview.max), Math.max(Number(preview.min), t)));
+    if (previewTime === null && period.value !== 'all' && Number(period.value) !== playbackWindowIndex(windows, t)) selectCurrentWindow();
+    preview.value = String(clampPlayback(t, chosenWindow()));
     $('preview-time').textContent = (previewTime === null ? 'Now: ' : 'Preview: ') + formatMst(t);
     preview.setAttribute('aria-valuetext', formatMst(Number(preview.value)));
     const pos = plannedPosition(plan, t);
@@ -177,6 +201,7 @@ try {
   $('places').hidden = true;
   $('position').textContent = 'No reliable planned position available.';
   $('preview').disabled = true;
+  $('preview-period').disabled = true;
   $('live').disabled = true;
   $('story').textContent = 'Overview unavailable. Please try again later.';
 }
