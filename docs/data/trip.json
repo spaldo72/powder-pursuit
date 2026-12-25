@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "tripId": "winter-2026-27",
-  "revision": 9,
-  "updatedAt": "2026-12-21T12:32:54.132Z",
-  "source": "Trip Brief Rev 1.4 and Option A; owner Dec 18 update: Kuttawa overnight, Atlanta departure 10:40 a.m. MST; public 65 mph distance model, prior Revision 4; EVCI operational Utah arrival window retained. POS-01 independent review adds the sourced Atlanta–Kuttawa road model from OSRM and OpenStreetMap. On December 20 the owner selected I-70, US-6 and I-15 from Aurora to Sandy. Revision 7 adds the independently reviewed POS-01 OSRM/OpenStreetMap road model. The EVCI Dec 18 operational window remains separate. On December 20 the owner requested Mountain Standard Time for all displayed times. December 21 owner reconfirmed Utah and requested complete provisional itinerary and website update. Owner-reported historical overnight towns Kuttawa and Topeka, Aurora arrival; preferred Dec 24 lesson remains unbooked. UT Snow Dec 21 forecast. No new route geometry or inferred actual positions.",
+  "revision": 10,
+  "updatedAt": "2026-12-25T18:44:37.797Z",
+  "source": "Trip Brief Rev 1.4 and Option A; owner Dec 18 update: Kuttawa overnight, Atlanta departure 10:40 a.m. MST; public 65 mph distance model, prior Revision 4; EVCI operational Utah arrival window retained. POS-01 independent review adds the sourced Atlanta–Kuttawa road model from OSRM and OpenStreetMap. On December 20 the owner selected I-70, US-6 and I-15 from Aurora to Sandy. Revision 7 adds the independently reviewed POS-01 OSRM/OpenStreetMap road model. The EVCI Dec 18 operational window remains separate. On December 20 the owner requested Mountain Standard Time for all displayed times. December 21 owner reconfirmed Utah and requested complete provisional itinerary and website update. Owner-reported historical overnight towns Kuttawa and Topeka, Aurora arrival; preferred Dec 24 lesson remains unbooked. UT Snow Dec 21 forecast. No new route geometry or inferred actual positions. December 25 owner selected Utah through December 28, possible extension through January 2, Tahoe removed, preference for fewer bases and longer stays and acceptable drives. Trip Brief Rev 1.6. Historical Snowbird lesson recorded; new northern destinations and departure dates unresolved.",
   "startDate": "2026-12-18",
   "endDate": "2027-01-20",
   "publishClass": "approved-public",
@@ -273,23 +273,16 @@
       "status": "selected",
       "activities": [
         {
-          "type": "ski",
-          "title": "Alta skiing • SR-210 canyon access: estimated 30–45 min one way; timing not set; traffic/control delays possible.",
-          "placeId": "alta"
+          "type": "rest",
+          "title": "Recovery day; skiing deferred because of cold and wind",
+          "placeId": "sandy"
         }
       ]
     },
     {
       "date": "2026-12-23",
-      "status": "selected",
-      "activities": [
-        {
-          "type": "ski",
-          "title": "Alta or Snowbird skiing • proposed schedule adjustment; cold and access dependent",
-          "placeId": "alta",
-          "status": "provisional"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2026-12-24",
@@ -297,9 +290,8 @@
       "activities": [
         {
           "type": "lesson",
-          "title": "Preferred full-day Alta powder lesson • proposed, not booked; Dec 23 fallback",
-          "placeId": "alta",
-          "status": "provisional"
+          "title": "Snowbird afternoon ski lesson • completed, partial ski day",
+          "placeId": "snowbird"
         }
       ]
     },
@@ -308,197 +300,117 @@
       "status": "selected",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery or optional Christmas powder skiing at Alta or Snowbird",
-          "placeId": "sandy",
-          "status": "provisional"
+          "type": "other",
+          "title": "Utah base • skiing or recovery as conditions warrant",
+          "placeId": "sandy"
         }
       ]
     },
     {
       "date": "2026-12-26",
-      "status": "provisional",
+      "status": "selected",
       "activities": [
         {
-          "type": "travel",
-          "title": "Transfer Sandy to Jackson • 9 a.m. MST assumed departure; arrival unresolved",
-          "placeId": "jackson"
+          "type": "other",
+          "title": "Utah base • skiing or recovery as conditions warrant",
+          "placeId": "sandy"
         }
       ]
     },
     {
       "date": "2026-12-27",
-      "status": "provisional",
+      "status": "selected",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery or optional skiing",
-          "placeId": "jackson"
+          "type": "other",
+          "title": "Utah base • skiing or recovery as conditions warrant",
+          "placeId": "sandy"
         }
       ]
     },
     {
       "date": "2026-12-28",
-      "status": "provisional",
+      "status": "selected",
       "activities": [
         {
-          "type": "ski",
-          "title": "Jackson Hole skiing",
-          "placeId": "jackson-hole"
+          "type": "other",
+          "title": "Utah base • reassess next destination; departure not selected",
+          "placeId": "sandy"
         }
       ]
     },
     {
       "date": "2026-12-29",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "ski",
-          "title": "Jackson Hole skiing or optional powder lesson; Grand Targhee alternative",
-          "placeId": "jackson-hole"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2026-12-30",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "travel",
-          "title": "Transfer to Big Sky via winter-open roads • 9 a.m. MST assumed departure",
-          "placeId": "big-sky"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2026-12-31",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "ski",
-          "title": "Big Sky skiing",
-          "placeId": "big-sky"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-01",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "rest",
-          "title": "Recovery",
-          "placeId": "big-sky"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-02",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "ski",
-          "title": "Big Sky skiing",
-          "placeId": "big-sky"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-03",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "travel",
-          "title": "Transfer toward Cranbrook • 9 a.m. MST assumed departure",
-          "placeId": "cranbrook"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-04",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "travel",
-          "title": "Transfer to Revelstoke • 9 a.m. MST assumed departure",
-          "placeId": "revelstoke"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-05",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "lesson",
-          "title": "Preferred full-day powder lesson • not booked",
-          "placeId": "revelstoke"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-06",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "ski",
-          "title": "Revelstoke skiing",
-          "placeId": "revelstoke"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-07",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "rest",
-          "title": "Recovery or optional skiing",
-          "placeId": "revelstoke"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-08",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "travel",
-          "title": "Transfer to Sun Peaks • 10 a.m. MST assumed departure",
-          "placeId": "sun-peaks"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-09",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "ski",
-          "title": "Sun Peaks skiing",
-          "placeId": "sun-peaks"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-10",
-      "status": "provisional",
-      "activities": [
-        {
-          "type": "rest",
-          "title": "Recovery or optional light skiing",
-          "placeId": "sun-peaks"
-        }
-      ]
+      "status": "unresolved",
+      "activities": []
     },
     {
       "date": "2027-01-11",
       "status": "provisional",
       "activities": [
         {
-          "type": "rest",
-          "title": "Recovery or early Blue River transfer if weather warrants",
-          "placeId": "sun-peaks"
+          "type": "other",
+          "title": "Recovery or early Blue River transfer if weather warrants"
         }
       ]
     },
@@ -62873,18 +62785,18 @@
       },
       {
         "title": "First tracks in the Wasatch",
-        "body": "Utah is reconfirmed. The December 21 UT Snow model blend forecasts around 14 inches at both Alta and Snowbird by Wednesday morning; this is not observed snowfall. The working schedule is skiing December 22–23, a preferred unbooked Alta lesson December 24, and recovery or bonus skiing on Christmas. Cold, road access, terrain and lesson availability will guide the final daily choice."
+        "body": "Utah remains the first skiing base through December 28. After a recovery day December 22, the first reported on-snow session was an afternoon lesson at Snowbird on December 24. Skiing and recovery over the next few days remain flexible."
       },
       {
-        "title": "North through the Rockies",
-        "body": "The complete provisional plan continues to Jackson December 26, Big Sky December 30, Cranbrook January 3, Revelstoke January 4 and Sun Peaks January 8. Ten resort ski dates are planned, including two powder lessons and an optional third, with recovery between mountain blocks. The calendar now includes provisional daily activities beyond the near-term forecast horizon at the owner's request; they are not weather predictions or reservations."
+        "title": "Follow the snow north",
+        "body": "December 28 is the next destination decision. A longer Utah stay through January 2 is possible, but not yet selected. Tahoe is no longer in the active itinerary. The strategy favors fewer ski bases, longer stays and longer practical transfers when they deliver better skiing. Jackson Hole, Big Sky, the inland Northwest and interior British Columbia remain candidates, not scheduled stops. The northbound route will be selected using fresh conditions and the fixed Blue River deadline."
       },
       {
         "title": "Blue River finale",
         "body": "The fixed January 12 property arrival deadline is followed by three protected heli-ski days January 13–15. After the final full day, the plan is to drive to Kamloops for the night. The return begins January 16 and Atlanta is the January 20 target; intermediate stops remain flexible."
       }
     ],
-    "note": "Forecast evidence is dated and not a promise. Later destinations, daily ski assignments and lessons remain provisional. The website models planned travel, not GPS or observed progress. Existing mapped paths are preserved; unsupported travel intervals are blank. All displayed clock times are MST.",
+    "note": "Forecast evidence is dated and not a promise. Beyond December 28, the ski itinerary is unresolved pending the next decision; previous resort-day allocations are superseded. The website models planned travel, not GPS or observed progress. Existing mapped paths are preserved; unsupported intervals remain blank. All displayed clock times are MST.",
     "charts": [
       {
         "id": "utah-forecast",
@@ -62920,83 +62832,51 @@
         ]
       },
       {
-        "id": "trip-mix",
-        "title": "Option A trip mix",
-        "unit": "days",
-        "source": "Live Planning December 21 working itinerary, Trip Brief Rev 1.4 baseline",
-        "note": "25-day planning period Dec 22–Jan 15 inclusive; includes heli days, excludes initial approach and return. 13 on-snow dates (52%); not full-day equivalents.",
-        "points": [
-          {
-            "label": "Resort skiing",
-            "value": 10
-          },
-          {
-            "label": "Heli-skiing",
-            "value": 3
-          },
-          {
-            "label": "Travel / recovery / flexibility",
-            "value": 12
-          }
-        ]
-      },
-      {
-        "id": "snow-days",
-        "title": "Planned on-snow days by stop",
-        "unit": "days",
-        "source": "Live Planning December 21 working itinerary, Trip Brief Rev 1.4 baseline",
-        "note": "Conceptual allocations, not commitments beyond the detailed horizon.",
-        "points": [
-          {
-            "label": "Alta / Snowbird",
-            "value": 3
-          },
-          {
-            "label": "Jackson Hole area",
-            "value": 2
-          },
-          {
-            "label": "Big Sky",
-            "value": 2
-          },
-          {
-            "label": "Revelstoke",
-            "value": 2
-          },
-          {
-            "label": "Sun Peaks",
-            "value": 1
-          },
-          {
-            "label": "Mike Wiegele heli",
-            "value": 3
-          }
-        ]
-      },
-      {
         "id": "observed-snow",
         "title": "Observed snowfall comparison · Dec 11–15, 2026",
         "unit": "unit unconfirmed",
         "source": "Original Live Planning comparison unavailable",
         "note": "Original observation values, units and source attribution not recovered; chart intentionally withheld.",
         "points": []
+      },
+      {
+        "id": "confirmed-ski-dates",
+        "title": "Reported and protected skiing dates",
+        "unit": "days",
+        "source": "Live Planning owner updates through December 25; Trip Brief Rev 1.6",
+        "note": "One reported partial resort day on December 24 and three protected future heli-ski days. These are not full-day equivalents or a final trip allocation; remaining resort dates are unresolved.",
+        "points": [
+          {
+            "label": "Reported resort ski dates",
+            "value": 1
+          },
+          {
+            "label": "Protected heli-ski dates",
+            "value": 3
+          }
+        ]
       }
     ],
     "comparisons": [
       {
-        "option": "A — Utah first",
-        "status": "selected",
-        "summary": "Best balance in original assessment; longer first transfer."
+        "option": "Extended Utah stay",
+        "status": "provisional",
+        "summary": "Selected base through December 28; possible extension through January 2, subject to forecast reassessment."
       },
       {
-        "option": "B — Northern Rockies first",
-        "status": "not selected",
-        "summary": "Strong northern option; less direct."
+        "option": "Northern Rockies",
+        "status": "provisional",
+        "summary": "Jackson Hole or Big Sky candidates; choose fewer bases for longer stays."
       },
       {
-        "option": "C — Colorado first",
+        "option": "Inland Northwest / interior BC",
+        "status": "provisional",
+        "summary": "Schweitzer and Canadian resort candidates; choose based on snow, accessible terrain and practical transfers."
+      },
+      {
+        "option": "California detour",
         "status": "not selected",
-        "summary": "Easiest start; weaker initial snow case."
+        "summary": "Tahoe removed from the active route."
       }
     ],
     "images": [
